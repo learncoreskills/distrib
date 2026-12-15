@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+
+    <!-- Analytics (Google Tag Manager) is not in the static head on purpose: ads/analytics.ts loads
+         it, after the consent-mode defaults are set, only on adult-facing routes (058, FR-019). -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-2503112416832365">
+    <!-- Fonts are self-hosted (@fontsource, imported in src/main.tsx): no request to Google Fonts. -->
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script type="module" crossorigin src="/assets/index-RmUFRBSC.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/preload-helper-KdBb_qL5.js">
+    <link rel="modulepreload" crossorigin href="/assets/useTranslation-DVUXFdjs.js">
+    <link rel="modulepreload" crossorigin href="/assets/subjectLoader-DABo0RAq.js">
+    <link rel="modulepreload" crossorigin href="/assets/contentIndex-6lUpAFZH.js">
+    <link rel="modulepreload" crossorigin href="/assets/blogStore-DE3pqVRv.js">
+    <link rel="modulepreload" crossorigin href="/assets/siteConfig-BtgmN_hy.js">
+    <link rel="modulepreload" crossorigin href="/assets/useProfiles-BM9FzfL6.js">
+    <link rel="modulepreload" crossorigin href="/assets/aliasMap-VMpBkiPV.js">
+    <link rel="modulepreload" crossorigin href="/assets/useChildGrade-DRgm0tos.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-NeciIShm.css">
+  
+    <title>Encrypted backup to your GitHub account — Learn Core Skills</title>
+    <meta name="description" content="An optional way to keep an encrypted copy of your children's progress in your own GitHub account, and to restore it on a new device. What you need, and what to…" />
+    <link rel="canonical" href="https://learncoreskills.com/en/docs/encrypted-backup" />
+    <link rel="alternate" hreflang="fr" href="https://learncoreskills.com/fr/docs/encrypted-backup" />
+    <meta property="og:title" content="Encrypted backup to your GitHub account — Learn Core Skills" />
+    <meta property="og:description" content="An optional way to keep an encrypted copy of your children's progress in your own GitHub account, and to restore it on a new device. What you need, and what to…" />
+    <meta property="og:url" content="https://learncoreskills.com/en/docs/encrypted-backup" />
+    <meta property="og:image" content="https://learncoreskills.com/social-default.png" />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Encrypted backup to your GitHub account — Learn Core Skills" />
+    <meta name="twitter:description" content="An optional way to keep an encrypted copy of your children's progress in your own GitHub account, and to restore it on a new device. What you need, and what to…" />
+    <meta name="twitter:image" content="https://learncoreskills.com/social-default.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Encrypted backup to your GitHub account","inLanguage":"en"}</script>
+  </head>
+  <body>
+    <div id="root"><div class="docs-theme"><main class="docs-main"><article class="card help-article"><h1>Encrypted backup to your GitHub account</h1><p class="help-lede">An optional way to keep an encrypted copy of your children&#x27;s progress in your own GitHub account, and to restore it on a new device. What you need, and what to keep safe.</p><div class="help-body"><div class="docs-markdown"><h2>What it does</h2>
+<p>The Parent Area has a Backup page. It encrypts all your children&#x27;s profiles and results in your browser, then stores the encrypted text as a private gist in your own GitHub account. We never receive it. It is optional: nothing is sent unless you press the button.</p>
+<h2>Create a token</h2>
+<p>You need a free GitHub account. In GitHub, open Settings, then Developer settings, then Personal access tokens, then Tokens (classic), and generate a new classic token.</p>
+<ul>
+<li>Tick <strong>only</strong> the <code>gist</code> scope. Nothing else is needed.</li>
+<li>Choose a short expiry, for example 30 days. You can make a new token whenever you back up.</li>
+<li>Copy the token once and paste it into the Backup page. The site keeps it in memory only, so it is forgotten when you close the page.</li>
+</ul>
+<h2>Choose a passphrase</h2>
+<p>The passphrase is what encrypts your data. Pick one that is long and that you will remember. <strong>If you lose it, the backup cannot be recovered</strong>, by you or by us. Write it down somewhere safe.</p>
+<h2>Back up</h2>
+<p>Enter the token and the passphrase twice, then press the backup button. Backing up again updates the same gist.</p>
+<p>Be aware that GitHub keeps the earlier revisions of a gist. An older revision stays encrypted with the passphrase you used at that time, so changing your passphrase does not re-protect old copies. You can delete the gist from your GitHub account if you want it gone.</p>
+<h2>Restore on a new device</h2>
+<p>Open the Backup page on the new device, paste a token with the <code>gist</code> scope, enter your passphrase and press restore. Your children&#x27;s profiles and results come back. If a profile already exists there, the site asks what to do before changing anything.</p>
+<h2>What is and is not protected</h2>
+<p>The contents (nicknames, results) are unreadable without the passphrase. GitHub can still see that a gist exists, when it changed and roughly how large it is.</p>
+<p><strong>Related:</strong> <a href="/en/docs/saving-and-moving-progress">Saving and moving progress</a> · <a href="/en/docs/privacy-at-home">Privacy at home</a></p></div></div></article></main></div><footer class="site-footer"><nav aria-label="Site"><a href="/en/privacy" data-discover="true">Privacy</a> · <a href="/en/about" data-discover="true">About</a> · <a href="/en/contact" data-discover="true">Contact</a> · <a href="/en/terms" data-discover="true">Terms</a> · <a href="https://www.facebook.com/learncoreskills" target="_blank" rel="noopener noreferrer">Facebook</a></nav></footer></div>
+    <!-- Ads: no ad loader script here on purpose. ads/AdSlot.tsx injects the loader and the single
+         <ins> only beneath parent-facing articles and the syllabus/activity lists with >=
+         MIN_AD_CONTENT_WORDS readable words (AdSense policy: no ads on screens without publisher
+         content), tagged data-tag-for-age-treatment="1". -->
+  </body>
+</html>

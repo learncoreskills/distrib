@@ -1,0 +1,1 @@
+function e(e,t){return t.kind===`review`?`${e(`mathTips.review`)} ${t.reviewNumber}`:e(`mathTips.technique.${t.techniqueId}.name`)}function t(e,t){return e(`mathTips.technique.${t}.name`)}export{t as n,e as t};
