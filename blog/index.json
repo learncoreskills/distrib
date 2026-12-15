@@ -1017,7 +1017,59 @@
       "topics": [],
       "words": 1279,
       "reviewed": false
+    },
+    {
+      "id": "2026-12-15-encrypted-backup.en",
+      "date": "2026-12-15",
+      "title": "An optional encrypted backup to your own GitHub account",
+      "summary": "Children's progress lives in the browser, so a new tablet or a cleared cache used to mean starting over unless you exported a file. The Parent Area now has a Backup page that keeps an encrypted copy…",
+      "contentUrl": "2026-12-15-encrypted-backup.en.md",
+      "slug": "encrypted-backup",
+      "lang": "en",
+      "kind": "news",
+      "topics": [],
+      "words": 201,
+      "reviewed": false
+    },
+    {
+      "id": "2026-12-15-encrypted-backup.fr",
+      "date": "2026-12-15",
+      "title": "Une sauvegarde chiffrée facultative sur votre propre compte GitHub",
+      "summary": "La progression des enfants vit dans le navigateur : une nouvelle tablette ou un cache vidé obligeait à tout recommencer, sauf si vous aviez exporté un fichier. L'espace parent propose maintenant une…",
+      "contentUrl": "2026-12-15-encrypted-backup.fr.md",
+      "slug": "encrypted-backup",
+      "lang": "fr",
+      "kind": "news",
+      "topics": [],
+      "words": 223,
+      "reviewed": false
+    },
+    {
+      "id": "2026-12-15-mental-math-techniques.en",
+      "date": "2026-12-15",
+      "title": "Math tips: short lessons that teach children the tricks behind fast mental maths",
+      "summary": "A new Math tips page teaches children the little tricks that make mental maths quicker, such as adding ten and taking one back to add nine, or splitting a hard sum into two easy ones. Each trick is a…",
+      "contentUrl": "2026-12-15-mental-math-techniques.en.md",
+      "slug": "mental-math-techniques",
+      "lang": "en",
+      "kind": "news",
+      "topics": [],
+      "words": 312,
+      "reviewed": false
+    },
+    {
+      "id": "2026-12-15-mental-math-techniques.fr",
+      "date": "2026-12-15",
+      "title": "Astuces de maths : de courtes leçons pour apprendre les trucs du calcul mental rapide",
+      "summary": "Une nouvelle page Astuces de maths enseigne aux enfants les petits trucs qui rendent le calcul mental plus rapide, comme ajouter dix puis retirer un pour ajouter neuf, ou couper un calcul difficile…",
+      "contentUrl": "2026-12-15-mental-math-techniques.fr.md",
+      "slug": "mental-math-techniques",
+      "lang": "fr",
+      "kind": "news",
+      "topics": [],
+      "words": 310,
+      "reviewed": false
     }
   ],
-  "generatedAt": "2026-10-31T22:58:00.860Z"
+  "generatedAt": "2026-12-15T11:31:16.109Z"
 }
