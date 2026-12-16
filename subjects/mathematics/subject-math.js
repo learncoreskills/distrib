@@ -1731,8 +1731,6 @@ function Cee({ scene: e, outcome: t, onAnswer: n }) {
 		]
 	});
 }
-//#endregion
-//#region shared/scenes/world/ChoiceGames.tsx
 var Oe = [
 	"#e8553a",
 	"#2f9a4b",
@@ -1740,7 +1738,7 @@ var Oe = [
 	"#c43bd0",
 	"#e0a31a",
 	"#0f9d8a"
-], wee = "\n.fg--w-pick .pk-sky{display:flex;flex-wrap:wrap;gap:.7rem 1rem;justify-content:center;align-items:flex-end;width:100%;min-height:110px;padding-top:.4rem}\n.fg--w-pick .pk{position:relative;min-width:84px;min-height:72px;padding:.3rem .9rem;border:0;color:#fff;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer;display:grid;place-items:center;text-shadow:0 2px 0 rgba(0,0,0,.25);background:var(--b,var(--c1));animation:pk-float var(--dur,3s) ease-in-out infinite;animation-delay:var(--del,0s)}\n.fg--w-pick .pk:hover:not(:disabled){filter:brightness(1.1)}\n.fg--w-pick .pk:disabled:not(.hit){opacity:.6;animation-play-state:paused}\n.fg--w-pick .pk.hit{animation:pk-hit .35s ease forwards}\n.fg--w-pick .pk--balloon{min-height:92px;border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;box-shadow:inset -8px -10px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--balloon::after{content:\"\";position:absolute;left:50%;top:100%;width:2px;height:20px;background:rgba(0,0,0,.35)}\n.fg--w-pick .pk--sign{border-radius:12px;border:4px solid #fff;outline:4px solid var(--b,var(--c1));box-shadow:0 7px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--sign::after{content:\"\";position:absolute;left:50%;top:100%;width:8px;height:18px;margin-left:-4px;background:#7b4a2d;z-index:-1}\n.fg--w-pick .pk--bell{border-radius:50% 50% 14px 14px / 70% 70% 14px 14px;min-height:88px;box-shadow:inset -6px -8px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.18);transform-origin:50% 0}\n.fg--w-pick .pk--bell::after{content:\"\";position:absolute;left:50%;top:100%;width:14px;height:14px;margin-left:-7px;margin-top:-2px;border-radius:50%;background:var(--ink)}\n.fg--w-pick .pk--coin{border-radius:50%;width:92px;height:92px;padding:0;background:radial-gradient(circle at 35% 30%,#fff4b8,var(--b,#e0a31a));border:5px solid rgba(0,0,0,.22);color:#4f3600;text-shadow:none;box-shadow:0 6px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--bubble{border-radius:50%;width:94px;height:94px;padding:0;background:radial-gradient(circle at 32% 28%,#fff 0 8%,color-mix(in srgb,var(--b) 35%,white) 9% 60%,var(--b) 100%);border:3px solid rgba(255,255,255,.8);box-shadow:0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--crystal{clip-path:polygon(50% 0,100% 28%,86% 100%,14% 100%,0 28%);min-width:96px;min-height:98px;padding:1rem .6rem .4rem;background:linear-gradient(160deg,color-mix(in srgb,var(--b) 50%,white),var(--b))}\n.fg--w-pick .pk--tiles{border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:none;min-width:70px;font-size:2rem}\n.fg--w-pick .pk-lead{font-size:2rem;align-self:center}\n.fg--w-pick .pk-pic{display:flex;justify-content:center;width:100%}\n@keyframes pk-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}\n@keyframes pk-hit{40%{transform:scale(1.35)}100%{transform:scale(0);opacity:0}}\n";
+], wee = "\n.fg--w-pick .pk-sky{display:flex;flex-wrap:wrap;gap:.7rem 1rem;justify-content:center;align-items:flex-end;width:100%;min-height:110px;padding-top:.4rem}\n.fg--w-pick .pk{position:relative;min-width:84px;min-height:72px;padding:.3rem .9rem;border:0;color:#fff;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer;display:grid;place-items:center;text-shadow:0 2px 0 rgba(0,0,0,.25);background:color-mix(in srgb,var(--b,var(--c1)) 65%,black);animation:pk-float var(--dur,3s) ease-in-out infinite;animation-delay:var(--del,0s)}\n.fg--w-pick .pk:hover:not(:disabled){filter:brightness(1.1)}\n.fg--w-pick .pk:disabled:not(.hit){opacity:.6;animation-play-state:paused}\n.fg--w-pick .pk.hit{animation:pk-hit .35s ease forwards}\n.fg--w-pick .pk--balloon{min-height:92px;border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;box-shadow:inset -8px -10px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--balloon::after{content:\"\";position:absolute;left:50%;top:100%;width:2px;height:20px;background:rgba(0,0,0,.35)}\n.fg--w-pick .pk--sign{border-radius:12px;border:4px solid #fff;outline:4px solid var(--b,var(--c1));box-shadow:0 7px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--sign::after{content:\"\";position:absolute;left:50%;top:100%;width:8px;height:18px;margin-left:-4px;background:#7b4a2d;z-index:-1}\n.fg--w-pick .pk--bell{border-radius:50% 50% 14px 14px / 70% 70% 14px 14px;min-height:88px;box-shadow:inset -6px -8px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.18);transform-origin:50% 0}\n.fg--w-pick .pk--bell::after{content:\"\";position:absolute;left:50%;top:100%;width:14px;height:14px;margin-left:-7px;margin-top:-2px;border-radius:50%;background:var(--ink)}\n.fg--w-pick .pk--coin{border-radius:50%;width:92px;height:92px;padding:0;background:radial-gradient(circle at 35% 30%,#fff4b8,color-mix(in srgb,var(--b,#e0a31a) 45%,#fff4b8));border:5px solid rgba(0,0,0,.22);color:#4f3600;text-shadow:none;box-shadow:0 6px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--bubble{border-radius:50%;width:94px;height:94px;padding:0;background:radial-gradient(circle at 32% 28%,#fff 0 8%,color-mix(in srgb,var(--b) 35%,white) 9% 60%,color-mix(in srgb,var(--b) 50%,white) 100%);color:var(--ink);text-shadow:none;border:3px solid rgba(255,255,255,.8);box-shadow:0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--crystal{clip-path:polygon(50% 0,100% 28%,86% 100%,14% 100%,0 28%);min-width:96px;min-height:98px;padding:1rem .6rem .4rem;background:linear-gradient(160deg,color-mix(in srgb,var(--b) 65%,black),color-mix(in srgb,var(--b) 50%,black))}\n.fg--w-pick .pk--tiles{border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:none;min-width:70px;font-size:2rem}\n.fg--w-pick .pk-lead{font-size:2rem;align-self:center}\n.fg--w-pick .pk-pic{display:flex;justify-content:center;width:100%}\n@keyframes pk-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}\n@keyframes pk-hit{40%{transform:scale(1.35)}100%{transform:scale(0);opacity:0}}\n";
 function Tee({ scene: e, outcome: t, onAnswer: n }) {
 	_("w-pictures", we), _("w-pick", wee);
 	let { locked: a, send: o } = x(t, n), [s, c] = p(null), { picture: l, skin: u, ui: d } = e, f = e.layout === "tiles" ? "tiles" : u.style;
@@ -49047,13 +49045,10 @@ function aI(e, t, n) {
 			return P(e, f, T(e, d.filter((e) => e !== f)).slice(0, 3), "patFix", {}, eI(u));
 		}
 		case "unit": {
-			let t = a.join("");
-			return P(e, t, tI(t, [
-				[...a].reverse().join(""),
-				a.slice(0, o - 1).join("") || a[0] + a[0],
-				`${a.join("")}${a[0]}`,
-				`${a[1] ?? i[1]}${a[0]}`
-			], 3, (e) => `${a.join("")}${i[e % 3]}${e}`), "patUnit", {}, eI(c.slice(0, o * s)));
+			let t = a.join(""), n = c.slice(0, o * s), r = (e) => n.some((t, r) => r + o <= n.length && e.every((e, t) => n[r + t] === e)), l = [[]];
+			for (let e = 0; e < o; e++) l = l.flatMap((e) => i.map((t) => [...e, t]));
+			let u = (e) => e.filter((e, t) => e !== a[t]).length;
+			return P(e, t, T(e, l.filter((e) => !r(e))).sort((e, t) => u(e) - u(t)).slice(0, 3).map((e) => e.join("")), "patUnit", {}, eI(n));
 		}
 		case "make": {
 			let t = Array.from({ length: o * 2 }, (e, t) => a[t % o]).join(""), n = (e) => {
@@ -49082,7 +49077,7 @@ function oI(e, t) {
 function sI(e, t, n) {
 	let r = [
 		10,
-		10,
+		20,
 		20,
 		30,
 		50,
@@ -49387,11 +49382,21 @@ function pI(e, t, n) {
 	};
 	switch (n) {
 		case "out": {
-			let t = O(e, 2, 9);
-			return V(e, dI(r, t), "machOut", {
+			if (t.lv <= 1) {
+				let t = O(e, 1, 5), n = e() < .5, r = {
+					sym: n ? "+" : "−",
+					k: t
+				}, i = n ? O(e, 2, 15) : O(e, t, 15);
+				return V(e, dI(r, i), "machOut", {
+					rule: fI(r),
+					x: i
+				}, `${fI(r)} : ${i} → ?`, { spread: 3 });
+			}
+			let n = O(e, 2, 9);
+			return V(e, dI(r, n), "machOut", {
 				rule: fI(r),
-				x: t
-			}, `${fI(r)} : ${t} → ?`, { spread: 3 });
+				x: n
+			}, `${fI(r)} : ${n} → ?`, { spread: 3 });
 		}
 		case "rule": {
 			let t = [
@@ -60107,7 +60112,7 @@ var MV = [
 	"q.patNext": "What comes next in the pattern?",
 	"q.patGap": "Which one fills the gap?",
 	"q.patFix": "One item breaks the pattern. Which number item is it?",
-	"q.patUnit": "Which part repeats over and over?",
+	"q.patUnit": "Which part repeats over and over? It starts at the first picture.",
 	"q.patMake": "Which row is a repeating pattern with the unit {unit}?",
 	"q.patTranslate": "Show the same pattern with other pictures. Which row matches?",
 	"q.eqTf": "Is the equation true or false?",
@@ -60127,7 +60132,7 @@ var MV = [
 	"q.seqFar": "The rule is {rule}. What is term number {n}?",
 	"q.seqTwin": "Two patterns are paired term by term: add {a} and add {b}. What goes in the missing place?",
 	"q.seqLink": "Each pair is (first pattern, second pattern). How are the two numbers linked?",
-	"q.machOut": "The machine does {rule}. What comes out when {x} goes in?",
+	"q.machOut": "{x} in, machine {rule}. What comes out?",
 	"q.machRule": "What does the machine do?",
 	"q.machTwo": "The machine does two steps. Which two steps fit the table?",
 	"q.machReverse": "The machine does × {m} then + {a} and {out} comes out. What went in?",
@@ -60195,7 +60200,7 @@ var MV = [
 	"q.patNext": "Que vient-il ensuite dans la suite ?",
 	"q.patGap": "Lequel remplit le trou ?",
 	"q.patFix": "Un élément brise la suite. Quel numéro d'élément est-ce ?",
-	"q.patUnit": "Quelle partie se répète encore et encore ?",
+	"q.patUnit": "Quelle partie se répète encore et encore ? Elle commence à la première image.",
 	"q.patMake": "Quelle rangée est une suite qui se répète avec le motif {unit} ?",
 	"q.patTranslate": "Montre la même suite avec d'autres images. Quelle rangée correspond ?",
 	"q.eqTf": "L'égalité est-elle vraie ou fausse ?",
@@ -60215,7 +60220,7 @@ var MV = [
 	"q.seqFar": "La règle est {rule}. Quel est le terme numéro {n} ?",
 	"q.seqTwin": "Deux suites sont associées terme à terme : ajouter {a} et ajouter {b}. Que met-on à la place manquante ?",
 	"q.seqLink": "Chaque paire est (première suite, deuxième suite). Comment les deux nombres sont-ils liés ?",
-	"q.machOut": "La machine fait {rule}. Que sort-il quand {x} entre ?",
+	"q.machOut": "{x} entre, machine {rule}. Que sort-il ?",
 	"q.machRule": "Que fait la machine ?",
 	"q.machTwo": "La machine fait deux étapes. Quelles étapes conviennent au tableau ?",
 	"q.machReverse": "La machine fait × {m} puis + {a} et {out} sort. Qu'est-il entré ?",
