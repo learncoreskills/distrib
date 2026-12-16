@@ -6,11 +6,6 @@
       "contentUrl": "product-curriculum.md"
     },
     {
-      "id": "product-maternelle-maths-scope",
-      "title": "Maternelle (K) mathematics: scope and work list",
-      "contentUrl": "product-maternelle-maths-scope.md"
-    },
-    {
       "id": "product-math-competency-reference",
       "title": "Mathematics Competency Reference — Pre-K to Grade 5 (worldwide)",
       "contentUrl": "product-math-competency-reference.md"
@@ -29,6 +24,26 @@
       "id": "product-primary-skills-framework",
       "title": "The Primary Skills Framework",
       "contentUrl": "product-primary-skills-framework.md"
+    },
+    {
+      "id": "product-design-principles",
+      "title": "Design principles (living guide, v1 draft, owner: ux-expert)",
+      "contentUrl": "product-design-principles.md"
+    },
+    {
+      "id": "product-learning-principles",
+      "title": "Learning principles (living guide, v1 draft, owner: learning-scientist)",
+      "contentUrl": "product-learning-principles.md"
+    },
+    {
+      "id": "product-maternelle-maths-scope",
+      "title": "Maternelle (K) mathematics: scope and work list",
+      "contentUrl": "product-maternelle-maths-scope.md"
+    },
+    {
+      "id": "product-style-and-glossary",
+      "title": "Style and glossary (living guide, v1 draft, owner: language-and-content-editor)",
+      "contentUrl": "product-style-and-glossary.md"
     },
     {
       "id": "product-vision",
@@ -86,5 +101,5 @@
       "contentUrl": "architecture-0009-minimal-framework-shell.md"
     }
   ],
-  "generatedAt": "2026-12-15T12:28:03.977Z"
+  "generatedAt": "2026-12-16T12:18:47.945Z"
 }
