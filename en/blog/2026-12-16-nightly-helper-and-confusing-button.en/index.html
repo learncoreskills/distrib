@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+
+    <!-- Analytics (Google Tag Manager) is not in the static head on purpose: ads/analytics.ts loads
+         it, after the consent-mode defaults are set, only on adult-facing routes (058, FR-019). -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-2503112416832365">
+    <!-- Fonts are self-hosted (@fontsource, imported in src/main.tsx): no request to Google Fonts. -->
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script type="module" crossorigin src="/assets/index-1Ld26N8T.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/preload-helper-KdBb_qL5.js">
+    <link rel="modulepreload" crossorigin href="/assets/useTranslation-DGk0PZfS.js">
+    <link rel="modulepreload" crossorigin href="/assets/subjectLoader-DABo0RAq.js">
+    <link rel="modulepreload" crossorigin href="/assets/contentIndex-6lUpAFZH.js">
+    <link rel="modulepreload" crossorigin href="/assets/blogStore-DE3pqVRv.js">
+    <link rel="modulepreload" crossorigin href="/assets/siteConfig-BtgmN_hy.js">
+    <link rel="modulepreload" crossorigin href="/assets/useProfiles-DNe0Zyjs.js">
+    <link rel="modulepreload" crossorigin href="/assets/aliasMap-VMpBkiPV.js">
+    <link rel="modulepreload" crossorigin href="/assets/useChildGrade-Beaovqxm.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-tYMk1Bwr.css">
+  
+    <title>A careful helper that improves the activities, and a button for &quot;I did not get it&quot;</title>
+    <meta name="description" content="There are far too many activities here for one person to re-check by hand every week, so we built a helper that does a first round of that work: it picks one…" />
+    <link rel="canonical" href="https://learncoreskills.com/en/blog/2026-12-16-nightly-helper-and-confusing-button.en" />
+    <link rel="alternate" hreflang="fr" href="https://learncoreskills.com/fr/blog/2026-12-16-nightly-helper-and-confusing-button.fr" />
+    <link rel="alternate" hreflang="x-default" href="https://learncoreskills.com/en/blog/2026-12-16-nightly-helper-and-confusing-button.en" />
+    <meta property="og:title" content="A careful helper that improves the activities, and a button for &quot;I did not get it&quot;" />
+    <meta property="og:description" content="There are far too many activities here for one person to re-check by hand every week, so we built a helper that does a first round of that work: it picks one…" />
+    <meta property="og:url" content="https://learncoreskills.com/en/blog/2026-12-16-nightly-helper-and-confusing-button.en" />
+    <meta property="og:image" content="https://learncoreskills.com/social-default.png" />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A careful helper that improves the activities, and a button for &quot;I did not get it&quot;" />
+    <meta name="twitter:description" content="There are far too many activities here for one person to re-check by hand every week, so we built a helper that does a first round of that work: it picks one…" />
+    <meta name="twitter:image" content="https://learncoreskills.com/social-default.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A careful helper that improves the activities, and a button for \"I did not get it\"","inLanguage":"en","datePublished":"2026-12-16"}</script>
+  </head>
+  <body>
+    <div id="root"><div class="docs-theme"><main class="docs-main"><div class="card"><p class="docs-entry-meta">2026-12-16</p><div class="docs-markdown"><h1>A careful helper that improves the activities, and a button for &quot;I did not get it&quot;</h1>
+<p>There are far too many activities here for one person to re-check by hand every week, so we built a helper that does a first round of that work: it picks one small corner of the site, looks for problems, fixes the best ones and keeps a fix only if every check passes.</p>
+<p><strong>One corner at a time.</strong> Each run takes one topic for one grade, for example place value in Grade 2. It plays the questions as imaginary pupils would, asks several reviewers with different concerns (curriculum, accessibility, correct answers) what is wrong, and works on the most useful findings first. A separate reviewer then checks each fix. If a check fails, the change is undone and noted for a human.</p>
+<pre><code> pick a corner ──&gt; look for problems ──&gt; fix one ──&gt; checks pass? ──&gt; keep it, or undo it
+</code></pre>
+<p><strong>What it never touches.</strong> It does not change the privacy or consent text, the advertising settings, how the site is published, or its own rules and checks. It never loosens a check to make a change pass, and a change that could break a child&#x27;s saved progress is blocked.</p>
+<p><strong>It learns from its mistakes.</strong> When a check rejects a change, or we undo one, a short note is kept for the reviewer who got it wrong, so the same slip is less likely next time. A mistake that keeps coming back turns into a suggestion for a stronger check, which a person has to approve. The helper can never make its own checks easier.</p>
+<p><strong>How to stop it.</strong> One pause switch stops every future run until it is lifted, and any run can be undone as a whole. After three failing runs in a row it pauses itself. So far it has been started by hand; the nightly timetable is not switched on yet. It can also be set to work through one corner after another until it is paused, waiting by itself when something gets in the way.</p>
+<p><strong>Telling us what confused your child.</strong> In the parent area you can now turn on optional practice notes. It is off unless you choose it. When it is on, a small &quot;This was confusing&quot; button appears under each question, and the device also notes the questions left unanswered.</p>
+<p>Those notes stay on your device. Nothing is sent. If you want us to see them, you export a small summary file and send it to us yourself. It holds counts and question numbers under a random code, with no name and no birth year. We use it to find the questions that need a clearer picture or simpler words. Turn the option off and the notes are deleted.</p>
+<p><strong>Why this matters.</strong> Our imaginary pupils can tell us that a question is broken. Only a real child can tell us that it is puzzling. If something trips your child up, one tap is now enough to remember exactly which question it was.</p></div></div></main></div><footer class="site-footer"><nav aria-label="Site"><a href="/en/privacy" data-discover="true">Privacy</a> · <a href="/en/about" data-discover="true">About</a> · <a href="/en/contact" data-discover="true">Contact</a> · <a href="/en/terms" data-discover="true">Terms</a> · <a href="https://www.facebook.com/learncoreskills" target="_blank" rel="noopener noreferrer">Facebook</a></nav></footer></div>
+    <!-- Ads: no ad loader script here on purpose. ads/AdSlot.tsx injects the loader and the single
+         <ins> only beneath parent-facing articles and the syllabus/activity lists with >=
+         MIN_AD_CONTENT_WORDS readable words (AdSense policy: no ads on screens without publisher
+         content), tagged data-tag-for-age-treatment="1". -->
+  </body>
+</html>
