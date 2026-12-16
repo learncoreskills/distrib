@@ -1069,7 +1069,33 @@
       "topics": [],
       "words": 310,
       "reviewed": false
+    },
+    {
+      "id": "2026-12-16-nightly-helper-and-confusing-button.en",
+      "date": "2026-12-16",
+      "title": "A careful helper that improves the activities, and a button for \"I did not get it\"",
+      "summary": "There are far too many activities here for one person to re-check by hand every week, so we built a helper that does a first round of that work: it picks one small corner of the site, looks for…",
+      "contentUrl": "2026-12-16-nightly-helper-and-confusing-button.en.md",
+      "slug": "nightly-helper-and-confusing-button",
+      "lang": "en",
+      "kind": "news",
+      "topics": [],
+      "words": 487,
+      "reviewed": false
+    },
+    {
+      "id": "2026-12-16-nightly-helper-and-confusing-button.fr",
+      "date": "2026-12-16",
+      "title": "Un assistant prudent pour améliorer les activités, et un bouton pour dire « je n'ai pas compris »",
+      "summary": "Il y a ici beaucoup trop d'activités pour qu'une seule personne les revérifie à la main chaque semaine. Nous avons donc construit un assistant qui fait un premier tour de ce travail : il choisit un…",
+      "contentUrl": "2026-12-16-nightly-helper-and-confusing-button.fr.md",
+      "slug": "nightly-helper-and-confusing-button",
+      "lang": "fr",
+      "kind": "news",
+      "topics": [],
+      "words": 519,
+      "reviewed": false
     }
   ],
-  "generatedAt": "2026-12-15T12:28:03.774Z"
+  "generatedAt": "2026-12-16T18:07:26.674Z"
 }
