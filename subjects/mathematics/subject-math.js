@@ -8,7 +8,7 @@ var e = Object.defineProperty, t = (t, n) => {
 	return n || e(r, Symbol.toStringTag, { value: "Module" }), r;
 }, n = Symbol.for("react.fragment"), r = (...e) => globalThis.__lcsHost?.jsx?.jsx(...e), i = (...e) => globalThis.__lcsHost?.jsx?.jsxs(...e), a = (...e) => globalThis.__lcsHost?.activityUi?.registerScene?.(...e), o = (...e) => globalThis.__lcsHost?.activityUi?.useAnnounce?.(...e), s = (...e) => globalThis.__lcsHost?.activityUi?.useTranslation?.(...e), c = (e) => r(globalThis.__lcsHost.activityUi.Art, e), l = (e) => r(globalThis.__lcsHost.activityUi.DoneButton, e), u = (...e) => globalThis.__lcsHost?.activityUi?.parseArtKey?.(...e);
 new Proxy({}, { get: (e, t) => globalThis.__lcsHost?.react?.[t] });
-var d = (...e) => globalThis.__lcsHost?.react?.useEffect?.(...e), f = (...e) => globalThis.__lcsHost?.react?.useId?.(...e), p = (...e) => globalThis.__lcsHost?.react?.useMemo?.(...e), m = (...e) => globalThis.__lcsHost?.react?.useRef?.(...e), h = (...e) => globalThis.__lcsHost?.react?.useState?.(...e), g = "fractopia-game-styles", _ = "\n.fg{--c1:#e8553a;--c2:#ffe3d6;--ink:var(--color-ink,#3a2e57);position:relative;width:100%;max-width:640px;margin:0 auto;color:var(--ink);font-family:var(--font-body,inherit);display:flex;flex-direction:column;align-items:stretch;gap:.6rem}\n.fg-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:var(--radius-md,18px)}\n.fg-deco span{position:absolute;font-size:2rem;opacity:.16;left:calc(var(--i)*19% - 2%);top:calc(6% + var(--i)*15%);animation:fg-drift 9s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.7s)}\n.fg-deco span:nth-child(2n){font-size:2.8rem;opacity:.1}\n.fg-banner{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center}\n.fg-chip{background:color-mix(in srgb,var(--c1) 16%,white);color:color-mix(in srgb,var(--c1) 70%,black);font-weight:800;font-size:.8rem;border-radius:999px;padding:.15rem .75rem;white-space:nowrap}\n.fg .fg-title{font-family:var(--font-display,inherit);font-size:.9rem;font-weight:700;margin:0;color:var(--color-ink-soft,#6b5f8c)}\n.fg-stage{position:relative;z-index:1;overflow:hidden;width:100%;display:flex;flex-direction:column;align-items:center;gap:.8rem;min-height:170px;padding:1rem .8rem 1.1rem;border-radius:var(--radius-md,18px);background:#fff;border:2px solid color-mix(in srgb,var(--c1) 30%,#ece7ff);box-shadow:0 4px 0 color-mix(in srgb,var(--c1) 18%,#ece7ff)}\n.fg-stage>*:not(.fg-deco):not(.fg-hero){position:relative;z-index:1}\n.fg-hero{position:absolute;right:.5rem;top:.3rem;font-size:2.1rem;line-height:1;animation:fg-bob 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18));z-index:2;pointer-events:none}\n.fg--correct .fg-hero{animation:fg-cheer .7s ease 2}\n.fg--wrong .fg-hero{animation:fg-sad .6s ease}\n.fg-go{min-height:52px;padding:.4rem 1.8rem;border:0;border-radius:999px;background:var(--color-purple,#7c4dff);color:#fff;font-family:var(--font-display,inherit);font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 var(--color-purple-dark,#5e35d8);transition:transform .12s}\n.fg-go:hover:not(:disabled){transform:translateY(-2px)}\n.fg-go:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--color-purple-dark,#5e35d8)}\n.fg-go:disabled{opacity:.45;cursor:default}\n.fg-go:focus-visible,.fg button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}\n.fg-frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font-weight:800;vertical-align:middle}\n.fg-frac b{display:block;padding:0 .2em}\n.fg-frac i{display:block;width:100%;height:2px;background:currentColor;border-radius:1px;font-size:0}\n.fg .fg-hint{margin:0;font-family:var(--font-body,inherit);font-size:1rem;font-weight:700;color:var(--color-ink-soft,#6b5f8c);text-align:center}\n@keyframes fg-drift{to{transform:translate(18px,14px) rotate(8deg)}}\n@keyframes fg-bob{50%{transform:translateY(-6px) rotate(4deg)}}\n@keyframes fg-cheer{30%{transform:translateY(-22px) scale(1.25) rotate(-8deg)}60%{transform:translateY(0) scale(1.1) rotate(8deg)}}\n@keyframes fg-sad{30%{transform:rotate(-14deg) translateY(4px)}60%{transform:rotate(10deg)}}\n@keyframes fg-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}\n@keyframes fg-shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}\n@media (prefers-reduced-motion:reduce){.fg *{animation:none!important;transition:none!important}}\n", v = /* @__PURE__ */ new Set();
+var d = (...e) => globalThis.__lcsHost?.react?.useEffect?.(...e), f = (...e) => globalThis.__lcsHost?.react?.useId?.(...e), p = (...e) => globalThis.__lcsHost?.react?.useMemo?.(...e), m = (...e) => globalThis.__lcsHost?.react?.useRef?.(...e), h = (...e) => globalThis.__lcsHost?.react?.useState?.(...e), g = "fractopia-game-styles", _ = "\n.fg{--c1:#e8553a;--c2:#ffe3d6;--ink:var(--color-ink,#3a2e57);position:relative;width:100%;max-width:640px;margin:0 auto;color:var(--ink);font-family:var(--font-body,inherit);display:flex;flex-direction:column;align-items:stretch;gap:.6rem}\n.fg-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:var(--radius-md,18px)}\n.fg-deco span{position:absolute;font-size:2rem;opacity:.16;left:calc(var(--i)*19% - 2%);top:calc(6% + var(--i)*15%);animation:fg-drift 9s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.7s)}\n.fg-deco span:nth-child(2n){font-size:2.8rem;opacity:.1}\n.fg-banner{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center}\n.fg-chip{background:color-mix(in srgb,var(--c1) 16%,white);color:color-mix(in srgb,var(--c1) 70%,black);font-weight:800;font-size:.8rem;border-radius:999px;padding:.15rem .75rem;white-space:nowrap}\n.fg .fg-title{font-family:var(--font-display,inherit);font-size:.9rem;font-weight:700;margin:0;color:var(--color-ink-soft,#6b5f8c)}\n.fg-stage{position:relative;z-index:1;overflow:hidden;width:100%;display:flex;flex-direction:column;align-items:center;gap:.8rem;min-height:170px;padding:1rem .8rem 1.1rem;border-radius:var(--radius-md,18px);background:#fff;border:2px solid color-mix(in srgb,var(--c1) 30%,#ece7ff);box-shadow:0 4px 0 color-mix(in srgb,var(--c1) 18%,#ece7ff)}\n.fg-stage>*:not(.fg-deco):not(.fg-hero){position:relative;z-index:1}\n.fg-hero{position:absolute;right:.5rem;top:.3rem;font-size:2.1rem;line-height:1;animation:fg-bob 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18));z-index:2;pointer-events:none}\n.fg--correct .fg-hero{animation:fg-cheer .7s ease 2}\n.fg--wrong .fg-hero{animation:fg-sad .6s ease}\n.fg-go{min-height:52px;padding:.4rem 1.8rem;border:0;border-radius:999px;background:var(--color-purple,#7c4dff);color:#fff;font-family:var(--font-display,inherit);font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 var(--color-purple-dark,#5e35d8);transition:transform .12s}\n.fg-go:hover:not(:disabled){transform:translateY(-2px)}\n.fg-go:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--color-purple-dark,#5e35d8)}\n.fg-go:disabled{opacity:.45;cursor:default}\n.fg-go:focus-visible,.fg button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}\n.fg-frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font-weight:800;vertical-align:middle}\n.fg-frac b{display:block;padding:0 .2em}\n.fg-frac i{display:block;width:100%;height:2px;background:currentColor;border-radius:1px;font-size:0}\n.fg .fg-hint{margin:0;font-family:var(--font-body,inherit);font-size:1rem;font-weight:700;color:var(--color-ink-soft,#6b5f8c);text-align:center}\n.fg-result{margin:0;padding:.35rem .9rem;border-radius:999px;align-self:center;font-weight:800;font-size:1.05rem;text-align:center}\n.fg-result:empty{padding:0;height:0;margin-top:-.6rem}\n.fg-result--correct{background:#e3f6e8;color:#14562a;border:2px solid #14562a}\n.fg-result--wrong{background:#fdebe6;color:#8f2412;border:2px solid #8f2412}\n@keyframes fg-drift{to{transform:translate(18px,14px) rotate(8deg)}}\n@keyframes fg-bob{50%{transform:translateY(-6px) rotate(4deg)}}\n@keyframes fg-cheer{30%{transform:translateY(-22px) scale(1.25) rotate(-8deg)}60%{transform:translateY(0) scale(1.1) rotate(8deg)}}\n@keyframes fg-sad{30%{transform:rotate(-14deg) translateY(4px)}60%{transform:rotate(10deg)}}\n@keyframes fg-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}\n@keyframes fg-shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}\n@media (prefers-reduced-motion:reduce){.fg *{animation:none!important;transition:none!important}}\n", v = /* @__PURE__ */ new Set();
 function y(e, t) {
 	d(() => {
 		for (let [n, r] of [[g, _], [`${g}-${e}`, t]]) {
@@ -43,43 +43,65 @@ function x({ text: e }) {
 		d: t[2]
 	}) : /* @__PURE__ */ r(n, { children: e });
 }
-function S({ skin: e, title: t, outcome: n, game: a, children: o }) {
-	let s = {
+function S({ skin: e, title: t, outcome: a, game: o, ui: s, children: c }) {
+	let l = s?.right, u = s?.wrong, d = {
 		"--c1": e.c1,
 		"--c2": e.c2
 	};
 	return /* @__PURE__ */ i("div", {
-		className: `fg fg--${a}${n === "correct" ? " fg--correct" : n === "wrong" ? " fg--wrong" : ""}`,
-		style: s,
+		className: `fg fg--${o}${a === "correct" ? " fg--correct" : a === "wrong" ? " fg--wrong" : ""}`,
+		style: d,
 		"data-land": e.land,
-		children: [/* @__PURE__ */ i("div", {
-			className: "fg-banner",
-			children: [/* @__PURE__ */ r("span", {
-				className: "fg-chip",
-				children: e.place
-			}), /* @__PURE__ */ r("p", {
-				className: "fg-title",
-				children: t
-			})]
-		}), /* @__PURE__ */ i("div", {
-			className: "fg-stage",
-			children: [
-				/* @__PURE__ */ r("div", {
-					className: "fg-deco",
-					"aria-hidden": "true",
-					children: e.deco.map((e, t) => /* @__PURE__ */ r("span", {
-						style: { "--i": t },
-						children: e
-					}, t))
-				}),
-				/* @__PURE__ */ r("span", {
-					className: "fg-hero",
-					"aria-hidden": "true",
-					children: e.hero
-				}),
-				o
-			]
-		})]
+		children: [
+			/* @__PURE__ */ i("div", {
+				className: "fg-banner",
+				children: [/* @__PURE__ */ r("span", {
+					className: "fg-chip",
+					children: e.place
+				}), /* @__PURE__ */ r("p", {
+					className: "fg-title",
+					children: t
+				})]
+			}),
+			/* @__PURE__ */ i("div", {
+				className: "fg-stage",
+				children: [
+					/* @__PURE__ */ r("div", {
+						className: "fg-deco",
+						"aria-hidden": "true",
+						children: e.deco.map((e, t) => /* @__PURE__ */ r("span", {
+							style: { "--i": t },
+							children: e
+						}, t))
+					}),
+					/* @__PURE__ */ r("span", {
+						className: "fg-hero",
+						"aria-hidden": "true",
+						children: e.hero
+					}),
+					c
+				]
+			}),
+			l !== void 0 && u !== void 0 && /* @__PURE__ */ i("p", {
+				className: `fg-result${a === "correct" ? " fg-result--correct" : a === "wrong" ? " fg-result--wrong" : ""}`,
+				"aria-live": "polite",
+				children: [a === "correct" && /* @__PURE__ */ i(n, { children: [
+					/* @__PURE__ */ r("span", {
+						"aria-hidden": "true",
+						children: "✔"
+					}),
+					" ",
+					l
+				] }), a === "wrong" && /* @__PURE__ */ i(n, { children: [
+					/* @__PURE__ */ r("span", {
+						"aria-hidden": "true",
+						children: "✖"
+					}),
+					" ",
+					u
+				] })]
+			})
+		]
 	});
 }
 function C(e, t) {
@@ -1489,6 +1511,7 @@ function Ae({ scene: e, outcome: t, onAnswer: n }) {
 		skin: p,
 		title: m.title ?? "",
 		outcome: t,
+		ui: m,
 		game: "w-keypad",
 		children: [
 			e.picture !== void 0 && /* @__PURE__ */ r(Oe, { picture: e.picture }),
@@ -1583,6 +1606,7 @@ function Me({ scene: e, outcome: t, onAnswer: n }) {
 		skin: p,
 		title: m.title ?? "",
 		outcome: t,
+		ui: m,
 		game: "w-tray",
 		children: [
 			/* @__PURE__ */ i("div", {
@@ -1666,6 +1690,7 @@ function Pe({ scene: e, outcome: t, onAnswer: n }) {
 		skin: m,
 		title: g.title ?? "",
 		outcome: t,
+		ui: g,
 		game: "w-clock",
 		children: [
 			/* @__PURE__ */ r("p", {
@@ -1729,6 +1754,7 @@ function Ie({ scene: e, outcome: t, onAnswer: n }) {
 		skin: p,
 		title: m.title ?? "",
 		outcome: t,
+		ui: m,
 		game: "w-hop",
 		children: [
 			/* @__PURE__ */ r("div", {
@@ -1769,7 +1795,7 @@ var Le = [
 	"#c43bd0",
 	"#e0a31a",
 	"#0f9d8a"
-], Re = "\n.fg--w-pick .pk-sky{display:flex;flex-wrap:wrap;gap:.7rem 1rem;justify-content:center;align-items:flex-end;width:100%;min-height:110px;padding-top:.4rem}\n.fg--w-pick .pk{position:relative;min-width:84px;min-height:72px;padding:.3rem .9rem;border:0;color:#fff;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer;display:grid;place-items:center;text-shadow:0 2px 0 rgba(0,0,0,.25);background:color-mix(in srgb,var(--b,var(--c1)) 65%,black);animation:pk-float var(--dur,3s) ease-in-out infinite;animation-delay:var(--del,0s)}\n.fg--w-pick .pk:hover:not(:disabled){filter:brightness(1.1)}\n.fg--w-pick .pk:disabled:not(.hit){opacity:.6;animation-play-state:paused}\n.fg--w-pick .pk.hit{animation:pk-hit .35s ease forwards}\n.fg--w-pick .pk--balloon{min-height:92px;border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;box-shadow:inset -8px -10px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--balloon::after{content:\"\";position:absolute;left:50%;top:100%;width:2px;height:20px;background:rgba(0,0,0,.35)}\n.fg--w-pick .pk--sign{border-radius:12px;border:4px solid #fff;outline:4px solid var(--b,var(--c1));box-shadow:0 7px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--sign::after{content:\"\";position:absolute;left:50%;top:100%;width:8px;height:18px;margin-left:-4px;background:#7b4a2d;z-index:-1}\n.fg--w-pick .pk--bell{border-radius:50% 50% 14px 14px / 70% 70% 14px 14px;min-height:88px;box-shadow:inset -6px -8px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.18);transform-origin:50% 0}\n.fg--w-pick .pk--bell::after{content:\"\";position:absolute;left:50%;top:100%;width:14px;height:14px;margin-left:-7px;margin-top:-2px;border-radius:50%;background:var(--ink)}\n.fg--w-pick .pk--coin{border-radius:50%;width:92px;height:92px;padding:0;background:radial-gradient(circle at 35% 30%,#fff4b8,color-mix(in srgb,var(--b,#e0a31a) 45%,#fff4b8));border:5px solid rgba(0,0,0,.22);color:#4f3600;text-shadow:none;box-shadow:0 6px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--bubble{border-radius:50%;width:94px;height:94px;padding:0;background:radial-gradient(circle at 32% 28%,#fff 0 8%,color-mix(in srgb,var(--b) 35%,white) 9% 60%,color-mix(in srgb,var(--b) 50%,white) 100%);color:var(--ink);text-shadow:none;border:3px solid rgba(255,255,255,.8);box-shadow:0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--crystal{clip-path:polygon(50% 0,100% 28%,86% 100%,14% 100%,0 28%);min-width:96px;min-height:98px;padding:1rem .6rem .4rem;background:linear-gradient(160deg,color-mix(in srgb,var(--b) 65%,black),color-mix(in srgb,var(--b) 50%,black))}\n.fg--w-pick .pk--tiles{border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:none;min-width:70px;font-size:2rem}\n.fg--w-pick .pk-lead{font-size:2rem;align-self:center}\n.fg--w-pick .pk-pic{display:flex;justify-content:center;width:100%}\n@keyframes pk-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}\n@keyframes pk-hit{40%{transform:scale(1.35)}100%{transform:scale(0);opacity:0}}\n";
+], Re = "\n.fg--w-pick .pk-sky{display:flex;flex-wrap:wrap;gap:.7rem 1rem;justify-content:center;align-items:flex-end;width:100%;min-height:110px;padding-top:.4rem}\n.fg--w-pick .pk{position:relative;min-width:84px;min-height:72px;padding:.3rem .9rem;border:0;color:#fff;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer;display:grid;place-items:center;text-shadow:0 2px 0 rgba(0,0,0,.25);background:color-mix(in srgb,var(--b,var(--c1)) 65%,black);animation:pk-float var(--dur,3s) ease-in-out infinite;animation-delay:var(--del,0s)}\n.fg--w-pick .pk:hover:not(:disabled){filter:brightness(1.1)}\n.fg--w-pick .pk:hover:not(:disabled):not(.hit),.fg--w-pick .pk:focus-visible:not(:disabled):not(.hit),.fg--w-pick .pk:active:not(:disabled):not(.hit){animation-play-state:paused}\n.fg--w-pick .pk:disabled:not(.hit){opacity:.6;animation-play-state:paused}\n.fg--w-pick .pk.hit{animation:pk-hit .35s ease forwards}\n.fg--w-pick .pk--balloon{min-height:92px;border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;box-shadow:inset -8px -10px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--balloon::after{content:\"\";position:absolute;left:50%;top:100%;width:2px;height:20px;background:rgba(0,0,0,.35)}\n.fg--w-pick .pk--sign{border-radius:12px;border:4px solid #fff;outline:4px solid var(--b,var(--c1));box-shadow:0 7px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--sign::after{content:\"\";position:absolute;left:50%;top:100%;width:8px;height:18px;margin-left:-4px;background:#7b4a2d;z-index:-1}\n.fg--w-pick .pk--bell{border-radius:50% 50% 14px 14px / 70% 70% 14px 14px;min-height:88px;box-shadow:inset -6px -8px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.18);transform-origin:50% 0}\n.fg--w-pick .pk--bell::after{content:\"\";position:absolute;left:50%;top:100%;width:14px;height:14px;margin-left:-7px;margin-top:-2px;border-radius:50%;background:var(--ink)}\n.fg--w-pick .pk--coin{border-radius:50%;width:92px;height:92px;padding:0;background:radial-gradient(circle at 35% 30%,#fff4b8,color-mix(in srgb,var(--b,#e0a31a) 45%,#fff4b8));border:5px solid rgba(0,0,0,.22);color:#4f3600;text-shadow:none;box-shadow:0 6px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--bubble{border-radius:50%;width:94px;height:94px;padding:0;background:radial-gradient(circle at 32% 28%,#fff 0 8%,color-mix(in srgb,var(--b) 35%,white) 9% 60%,color-mix(in srgb,var(--b) 50%,white) 100%);color:var(--ink);text-shadow:none;border:3px solid rgba(255,255,255,.8);box-shadow:0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--crystal{clip-path:polygon(50% 0,100% 28%,86% 100%,14% 100%,0 28%);min-width:96px;min-height:98px;padding:1rem .6rem .4rem;background:linear-gradient(160deg,color-mix(in srgb,var(--b) 65%,black),color-mix(in srgb,var(--b) 50%,black))}\n.fg--w-pick .pk--tiles{border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:none;min-width:70px;font-size:2rem}\n.fg--w-pick .pk-lead{font-size:2rem;align-self:center}\n.fg--w-pick .pk-pic{display:flex;justify-content:center;width:100%}\n@keyframes pk-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}\n@keyframes pk-hit{40%{transform:scale(1.35)}100%{transform:scale(0);opacity:0}}\n";
 function ze({ scene: e, outcome: t, onAnswer: n }) {
 	y("w-pictures", Te), y("w-pick", Re);
 	let { locked: a, send: o } = C(t, n), [s, c] = h(null), { picture: l, skin: u, ui: d } = e, f = e.layout === "tiles" ? "tiles" : u.style;
@@ -1777,6 +1803,7 @@ function ze({ scene: e, outcome: t, onAnswer: n }) {
 		skin: u,
 		title: d.title ?? "",
 		outcome: t,
+		ui: d,
 		game: "w-pick",
 		children: [l !== void 0 && /* @__PURE__ */ r("div", {
 			className: "pk-pic",
@@ -1840,6 +1867,7 @@ function Ue({ scene: e, outcome: t, onAnswer: n }) {
 		skin: b,
 		title: x.title ?? "",
 		outcome: t,
+		ui: x,
 		game: "w-sort",
 		children: [
 			/* @__PURE__ */ r("div", {
@@ -1913,6 +1941,7 @@ function Ge({ scene: e, outcome: t, onAnswer: n }) {
 		skin: p,
 		title: e.dir === "asc" ? g.asc ?? "" : g.desc ?? "",
 		outcome: t,
+		ui: g,
 		game: "w-order",
 		children: [
 			/* @__PURE__ */ i("div", {
@@ -1984,6 +2013,7 @@ function qe({ scene: e, outcome: t, onAnswer: n }) {
 		skin: p,
 		title: m.title ?? "",
 		outcome: t,
+		ui: m,
 		game: "w-catch",
 		children: [
 			/* @__PURE__ */ i("p", {
@@ -2046,6 +2076,7 @@ function Ye({ scene: e, outcome: t, onAnswer: n }) {
 		skin: l,
 		title: e.ask === "bigger" ? u.bigger ?? "" : u.smaller ?? "",
 		outcome: t,
+		ui: u,
 		game: "w-duel",
 		children: [/* @__PURE__ */ i("div", {
 			className: "du-ring",
@@ -63211,6 +63242,8 @@ var RV = [
 	"ui.bigger": "Tap the BIGGER one",
 	"ui.smaller": "Tap the SMALLER one",
 	"ui.same": "They are the same",
+	"ui.right": "Right!",
+	"ui.wrong": "Not quite",
 	"q.count": "How many are there? Pop the right number.",
 	"q.give": "Put exactly {n} on the tray.",
 	"q.moreBig": "Which is more?",
@@ -63419,6 +63452,8 @@ var RV = [
 	"ui.bigger": "Touche le PLUS GRAND",
 	"ui.smaller": "Touche le PLUS PETIT",
 	"ui.same": "Ils sont pareils",
+	"ui.right": "Bravo !",
+	"ui.wrong": "Pas tout à fait",
 	"q.count": "Combien y en a-t-il ? Éclate le bon nombre.",
 	"q.give": "Mets exactement {n} sur le plateau.",
 	"q.moreBig": "Lequel en a le plus ?",
