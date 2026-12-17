@@ -57629,10 +57629,10 @@ function JB(e, t, n) {
 	let r = A(t.tier, 6, 9, 12);
 	if (n === "split") {
 		let t = k(e, 3, 9), n = k(e, 1, 4), r = k(e, 2, 9);
-		return I(e, r, "lawSplit", {}, `${t} × ${n * 10 + r} = ${t} × ${n * 10} + ${t} × ?`, {
+		return ZN(I(e, r, "lawSplit", {}, `${t} × ${n * 10 + r} = ${t} × ${n * 10} + ${t} × ?`, {
 			maxLen: 3,
 			spread: 2
-		});
+		}), [[t * r, "partial-product-slip"]]);
 	}
 	if (n === "distrib") {
 		let t = k(e, 2, r), n = k(e, 2, r), i = k(e, 2, r);
