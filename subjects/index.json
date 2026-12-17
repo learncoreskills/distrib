@@ -79,6 +79,8 @@
         "math.problem-solving.unknown-start-change-or-result",
         "math.problem-solving.represents-problem-as-number-sentence",
         "math.problem-solving.checks-an-answer-another-way",
+        "math.algebra.extends-number-pattern-and-states-rule",
+        "math.algebra.extends-growing-shape-pattern",
         "math.number-sense.counts-reads-writes-to-1000",
         "math.number-sense.orders-numbers-to-1000",
         "math.place-value.partitions-three-digit-numbers",
@@ -1241,5 +1243,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T04:31:42.664Z"
+  "generatedAt": "2026-12-17T08:49:33.865Z"
 }
