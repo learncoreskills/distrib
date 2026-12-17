@@ -1450,14 +1450,29 @@ function De({ picture: e }) {
 var gee = "\n.fg--w-keypad .kp-body{width:min(92vw,330px);border-radius:22px;background:linear-gradient(180deg,var(--c1),color-mix(in srgb,var(--c1) 60%,black));padding:.8rem;box-shadow:0 8px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;gap:.6rem}\n.fg--w-keypad .kp-screen{min-height:74px;border-radius:14px;background:#1e2a24;color:#d6ffd9;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:.3rem .8rem;border:4px solid rgba(0,0,0,.35)}\n.fg--w-keypad .kp-expr{font-size:1rem;opacity:.8;font-weight:700}\n.fg--w-keypad .kp-val{font-size:2rem;font-weight:900;min-height:2.4rem;letter-spacing:.05em}\n.fg--w-keypad .kp-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}\n.fg--w-keypad .kp-keys button{min-height:50px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:1.4rem;font-weight:900;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}\n.fg--w-keypad .kp-keys button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}\n.fg--w-keypad .kp-keys button:disabled{opacity:.4}\n";
 function _ee({ scene: e, outcome: t, onAnswer: n }) {
 	_("w-keypad", gee);
-	let { announce: a, region: s } = o(), { locked: c, send: l } = x(t, n), [u, d] = p(""), { skin: f, ui: m } = e, h = (t) => {
+	let { announce: a, region: s } = o(), { locked: c, send: l } = x(t, n), [u, f] = p(""), { skin: m, ui: h } = e, g = (t) => {
 		if (c || u.length >= e.maxLen || t === "-" && u !== "" || t === "." && (u.includes(".") || u === "" || u === "-")) return;
 		let n = u + t;
-		d(n), a(n);
-	}, g = u.replace("-", "−");
+		f(n), a(n);
+	}, v = () => {
+		let e = u.slice(0, -1);
+		f(e), a(e);
+	};
+	d(() => {
+		let t = (t) => {
+			if (!(t.ctrlKey || t.metaKey || t.altKey || t.defaultPrevented)) {
+				if (/^[0-9.-]$/.test(t.key)) {
+					if (t.preventDefault(), t.key === "-" && !e.allowNeg || t.key === "." && !e.allowDot) return;
+					g(t.key);
+				} else t.key === "Backspace" ? (t.preventDefault(), !c && u !== "" && v()) : t.key === "Enter" && !(t.target instanceof HTMLButtonElement) && !c && u !== "" && u !== "-" && (t.preventDefault(), l(u));
+			}
+		};
+		return document.addEventListener("keydown", t), () => document.removeEventListener("keydown", t);
+	});
+	let y = u.replace("-", "−");
 	return /* @__PURE__ */ i(b, {
-		skin: f,
-		title: m.title ?? "",
+		skin: m,
+		title: h.title ?? "",
 		outcome: t,
 		game: "w-keypad",
 		children: [
@@ -1465,8 +1480,8 @@ function _ee({ scene: e, outcome: t, onAnswer: n }) {
 				className: "kp-body",
 				children: [/* @__PURE__ */ i("div", {
 					className: "kp-screen",
-					role: "status",
-					"aria-label": m.screen,
+					role: "group",
+					"aria-label": h.screen,
 					children: [/* @__PURE__ */ r("span", {
 						className: "kp-expr",
 						children: e.expr
@@ -1474,7 +1489,7 @@ function _ee({ scene: e, outcome: t, onAnswer: n }) {
 						className: "kp-val",
 						children: [
 							e.prefix,
-							g === "" ? "…" : g,
+							y === "" ? "…" : y,
 							e.suffix !== void 0 && ` ${e.suffix}`
 						]
 					})]
@@ -1494,40 +1509,40 @@ function _ee({ scene: e, outcome: t, onAnswer: n }) {
 						].map((e) => /* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c,
-							onClick: () => h(e),
+							onClick: () => g(e),
 							children: e
 						}, e)),
 						e.allowNeg ? /* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c || u !== "",
-							"aria-label": m.minus,
-							onClick: () => h("-"),
+							"aria-label": h.minus,
+							onClick: () => g("-"),
 							children: "−"
 						}) : e.allowDot ? /* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c,
-							"aria-label": m.dot,
-							onClick: () => h("."),
+							"aria-label": h.dot,
+							onClick: () => g("."),
 							children: "."
 						}) : /* @__PURE__ */ r("span", {}),
 						/* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c,
-							onClick: () => h("0"),
+							onClick: () => g("0"),
 							children: "0"
 						}),
 						/* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c || u === "",
-							"aria-label": m.erase,
-							onClick: () => d(u.slice(0, -1)),
+							"aria-label": h.erase,
+							onClick: v,
 							children: "⌫"
 						}),
 						e.allowNeg && e.allowDot && /* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c,
-							"aria-label": m.dot,
-							onClick: () => h("."),
+							"aria-label": h.dot,
+							onClick: () => g("."),
 							children: "."
 						})
 					]
@@ -1538,7 +1553,7 @@ function _ee({ scene: e, outcome: t, onAnswer: n }) {
 				className: "fg-go",
 				disabled: c || u === "" || u === "-",
 				onClick: () => l(u),
-				children: m.go
+				children: h.go
 			}),
 			s
 		]
@@ -1776,7 +1791,7 @@ function Tee({ scene: e, outcome: t, onAnswer: n }) {
 		})]
 	});
 }
-var Eee = "\n.fg--w-sort .so-bins{display:flex;gap:.7rem;width:100%;justify-content:center;flex-wrap:wrap}\n.fg--w-sort .so-bin{flex:1 1 140px;max-width:220px;min-height:112px;padding:.5rem;border:4px dashed var(--c1);border-radius:16px;background:color-mix(in srgb,var(--c1) 8%,white);color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.25rem}\n.fg--w-sort .so-bin:hover:not(:disabled){background:color-mix(in srgb,var(--c1) 20%,white)}\n.fg--w-sort .so-bin b{font-size:1.05rem}\n.fg--w-sort .so-bin .ic{font-size:1.8rem}\n.fg--w-sort .so-in{display:flex;flex-wrap:wrap;gap:.25rem;justify-content:center}\n.fg--w-sort .so-chip{padding:.1rem .55rem;border-radius:999px;background:var(--c1);color:#fff;font-weight:800;font-size:.95rem;animation:fg-pop .3s ease}\n.fg--w-sort .so-pile{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;min-height:64px}\n.fg--w-sort .so-card{min-width:70px;min-height:56px;padding:.2rem .8rem;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18)}\n.fg--w-sort .so-card[aria-pressed=\"true\"]{background:var(--c1);color:#fff;transform:translateY(-6px) scale(1.06)}\n";
+var Eee = "\n.fg--w-sort .so-bins{display:flex;gap:.7rem;width:100%;justify-content:center;flex-wrap:wrap}\n.fg--w-sort .so-bin{flex:1 1 140px;max-width:220px;min-height:112px;padding:.5rem;border:4px dashed var(--c1);border-radius:16px;background:color-mix(in srgb,var(--c1) 8%,white);color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.25rem}\n.fg--w-sort .so-bin:hover:not(:disabled){background:color-mix(in srgb,var(--c1) 20%,white)}\n.fg--w-sort .so-bin b{font-size:1.05rem}\n.fg--w-sort .so-bin .ic{font-size:1.8rem}\n.fg--w-sort .so-in{display:flex;flex-wrap:wrap;gap:.25rem;justify-content:center}\n.fg--w-sort .so-chip{padding:.1rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--c1) 65%,black);color:#fff;font-weight:800;font-size:.95rem;animation:fg-pop .3s ease}\n.fg--w-sort .so-pile{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;min-height:64px}\n.fg--w-sort .so-card{min-width:70px;min-height:56px;padding:.2rem .8rem;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18)}\n.fg--w-sort .so-card[aria-pressed=\"true\"]{background:color-mix(in srgb,var(--c1) 65%,black);color:#fff;transform:translateY(-6px) scale(1.06)}\n";
 function Dee({ scene: e, outcome: t, onAnswer: n }) {
 	_("w-sort", Eee);
 	let { announce: a, region: s } = o(), { locked: c, send: l } = x(t, n), [u, d] = p({}), [f, m] = p(null), { items: h, bins: g, skin: v, ui: y } = e, S = h.filter((e) => u[e.id] === void 0), C = new Map(h.map((e) => [e.id, e.label])), ee = (e) => {
@@ -48974,8 +48989,8 @@ var V = (e, t, n, r, i, a = {}) => F(e, t, n, r, i, {
 }), nI = [
 	[
 		"🔴",
-		"🔵",
-		"🟢"
+		"🔷",
+		"🌸"
 	],
 	[
 		"🔺",
@@ -49298,7 +49313,10 @@ function fI(e, t, n) {
 				2,
 				3
 			]), a = Array.from({ length: n ? 3 : 4 }, (e, t) => r * (t + 1) + i), o = n ? O(e, 4, 5) : O(e, 5, k(t.tier, 6, 8, 10));
-			return V(e, r * o + i, "seqGrow", { n: o }, `${a.join(", ")}, …`, { spread: r });
+			return V(e, r * o + i, "seqGrow", {
+				n: o,
+				k: a.length
+			}, `${a.join(", ")}, …`, { spread: r });
 		}
 		case "posRule": {
 			let n = D(e, [
@@ -60137,7 +60155,7 @@ var PV = [
 	"q.seqRule": "Which rule makes this sequence?",
 	"q.seqSentence": "Which sentence describes this sequence?",
 	"q.seqFeature": "The rule is add {rule}, but the rule does not say everything. What is true of every term here?",
-	"q.seqGrow": "A pattern grows the same way each step. How many does step {n} need?",
+	"q.seqGrow": "The numbers show how many there are in steps 1 to {k}, in order. The pattern grows the same way each step. How many are in step {n}?",
 	"q.seqPosRule": "Which rule gives each term from its position n?",
 	"q.seqNth": "Which expression is the nth term of this sequence?",
 	"q.seqFar": "The rule is {rule}. What is term number {n}?",
@@ -60225,7 +60243,7 @@ var PV = [
 	"q.seqRule": "Quelle règle donne cette suite ?",
 	"q.seqSentence": "Quelle phrase décrit cette suite ?",
 	"q.seqFeature": "La règle est ajouter {rule}, mais la règle ne dit pas tout. Qu'est-ce qui est vrai pour chaque terme ici ?",
-	"q.seqGrow": "Un motif grandit de la même façon à chaque étape. Combien en faut-il à l'étape {n} ?",
+	"q.seqGrow": "Les nombres donnent combien il y en a aux étapes 1 à {k}, dans l'ordre. Le motif grandit de la même façon à chaque étape. Combien y en a-t-il à l'étape {n} ?",
 	"q.seqPosRule": "Quelle règle donne chaque terme à partir de sa position n ?",
 	"q.seqNth": "Quelle expression donne le n-ième terme de cette suite ?",
 	"q.seqFar": "La règle est {rule}. Quel est le terme numéro {n} ?",
