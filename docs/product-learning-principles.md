@@ -8,4 +8,4 @@
 7. **Distractors model real misconceptions** (tagged with `misconception`), so wrong answers diagnose. Every wrong option is a named slip (forgot to carry, no trade across a zero, digits swapped); none can be ruled out by size or format alone (e.g. a sum below an addend, a jump of 1000). Constraints live in the shared generator, with a property test over many seeds, levels and tiers.
 8. **Short sessions** sized to age (K ~10 min, G6 ~25 min); no pressure timers for young children.
 9. **Rewards follow learning**, never streak loss or social pressure (child-engagement-designer).
-10. **Measure what matters**: ratchet baselines (G9) only move up; the `fit` score is calibrated against simulator and, later, real signals.
+10. **Measure what matters**: ratchet baselines (G9) only move up; the `fit` score is calibrated against simulator and, later, real signals. Never read `bandShare` alone: a change that raises it while `retention14` falls (easier items) is not progress, so judge the two together within one slice (worlds are not comparable). A simulated random guesser must not reach mastery.
