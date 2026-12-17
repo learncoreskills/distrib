@@ -9,3 +9,7 @@ Children's progress lives in the browser, so a new tablet or a cleared cache use
 **What is not.** If you lose the passphrase, nobody can recover the backup, including us. GitHub keeps old revisions of a gist, and each stays encrypted with the passphrase used at the time. GitHub can still see that the gist exists and when it changed.
 
 It is optional and off until you use it. A step-by-step help guide covers creating the token, and the privacy policy is updated.
+
+**Why we built it this way.** Many families share one tablet, switch devices, or clear the browser now and then, and an exported file is easy to forget in a downloads folder. Keeping the backup in your own GitHub account means you stay in control: you can see the gist, delete it whenever you like, and revoke the token at any time from your GitHub settings. Nothing about it is stored on our side.
+
+**A good habit.** Take a backup after a big practice week, and again before you reset a device. Choose a passphrase you will remember, or keep it in a password manager, because without it the encrypted copy cannot be opened. Restoring on a new device takes a minute: paste a token, type the passphrase, and every child's profile and results come back.

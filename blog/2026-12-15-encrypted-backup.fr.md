@@ -9,3 +9,7 @@ La progression des enfants vit dans le navigateur : une nouvelle tablette ou un 
 **Ce qui ne l'est pas.** Si vous perdez la phrase secrète, personne ne peut récupérer la sauvegarde, nous non plus. GitHub conserve les anciennes révisions d'un gist, chacune restant chiffrée avec la phrase secrète de l'époque. GitHub peut toujours voir que le gist existe et quand il a changé.
 
 C'est facultatif et inactif tant que vous ne l'utilisez pas. Un guide d'aide explique pas à pas la création du jeton, et la politique de confidentialité est mise à jour.
+
+**Pourquoi ce choix.** Beaucoup de familles partagent une seule tablette, changent d'appareil ou vident parfois le navigateur, et un fichier exporté s'oublie facilement dans un dossier de téléchargements. Garder la sauvegarde dans votre propre compte GitHub vous laisse le contrôle : vous voyez le gist, vous pouvez le supprimer quand vous voulez et révoquer le jeton à tout moment dans vos paramètres GitHub. Rien n'est conservé de notre côté.
+
+**Une bonne habitude.** Faites une sauvegarde après une grosse semaine de pratique, puis avant de réinitialiser un appareil. Choisissez une phrase secrète dont vous vous souviendrez, ou rangez-la dans un gestionnaire de mots de passe, car sans elle la copie chiffrée ne peut pas être ouverte. La restauration sur un nouvel appareil prend une minute : collez un jeton, saisissez la phrase secrète, et le profil et les résultats de chaque enfant reviennent.
