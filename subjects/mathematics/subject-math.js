@@ -49188,14 +49188,14 @@ function uI(e, t, n, r, i, a = [
 	"resultFirst",
 	"difference",
 	"same"
-]) {
-	let o = t.lv <= 2 ? O(e, a) : "sums", s = n(), c = n();
-	if (o === "sums") {
-		let o = n(), l = s + c - o + (r ? 0 : O(e, i));
-		return l < 0 ? uI(e, t, n, r, i, a) : `${s} + ${c} = ${o} + ${l}`;
+], o = Infinity) {
+	let s = t.lv <= 2 ? O(e, a) : "sums", c = n(), l = n();
+	if (s === "sums") {
+		let s = n(), u = c + l - s + (r ? 0 : O(e, i));
+		return u < 0 || u > o ? uI(e, t, n, r, i, a, o) : `${c} + ${l} = ${s} + ${u}`;
 	}
-	let l = r ? s : s + O(e, i.filter((e) => s + e >= 0));
-	return o === "same" ? `${s} = ${l}` : o === "resultFirst" ? `${l} = ${s + c} − ${c}` : `${s + c} − ${c} = ${l}`;
+	let u = r ? c : c + O(e, i.filter((e) => c + e >= 0));
+	return s === "same" ? `${c} = ${u}` : s === "resultFirst" ? `${u} = ${c + l} − ${l}` : `${c + l} − ${l} = ${u}`;
 }
 function dI(e) {
 	let [t, n] = e.split(" = ").map((e) => e.replace(/ /g, "").split(/(?=[+−])/).reduce((e, t) => e + Number(t.replace("−", "-")), 0));
@@ -49225,8 +49225,8 @@ function mI(e, t, n, r) {
 				-1,
 				2,
 				-2
-			], r === void 0 ? void 0 : pI[r]), i = dI(n);
-			return F(e, i ? "§al.true" : "§al.false", [i ? "§al.false" : "§al.true"], "eqTf", {}, nI(n));
+			], r === void 0 ? void 0 : pI[r], i), o = dI(n);
+			return F(e, o ? "§al.true" : "§al.false", [o ? "§al.false" : "§al.true"], "eqTf", {}, nI(n));
 		}
 		case "balance": {
 			let t = a(), n = a();
@@ -49239,20 +49239,20 @@ function mI(e, t, n, r) {
 		}
 		case "sorter": {
 			let n = [], r = [];
-			for (let i = 0; i < A(t.tier, 4, 5, 6); i++) {
-				let o = uI(e, t, a, i % 2 == 0, [
+			for (let o = 0; o < A(t.tier, 4, 5, 6); o++) {
+				let s = uI(e, t, a, o % 2 == 0, [
 					1,
 					-1,
 					2
-				]);
-				if (n.some((e) => e.label === o)) {
-					i--;
+				], void 0, i);
+				if (n.some((e) => e.label === s)) {
+					o--;
 					continue;
 				}
 				n.push({
-					id: `e${i}`,
-					label: o
-				}), r.push(dI(o));
+					id: `e${o}`,
+					label: s
+				}), r.push(dI(s));
 			}
 			return L(E(e, n), [{
 				id: "true",
@@ -49265,7 +49265,9 @@ function mI(e, t, n, r) {
 			}], (e) => r[Number(e.slice(1))] ? "true" : "false", "eqSorter");
 		}
 		case "missAdd": {
-			let t = a(), n = a(), i = e() < .5 ? `${t} + ?` : `? + ${t}`;
+			let t = a(), n = a();
+			if (r === void 0 && e() < 1 / 3) return fI(V(e, t + n, "missing", {}, `${t} + ${n} = ?`, { spread: 3 }));
+			let i = e() < .5 ? `${t} + ?` : `? + ${t}`;
 			return fI(V(e, n, "missing", {}, r === "equalsFirst" ? `${t + n} = ${i}` : `${i} = ${t + n}`, { spread: 3 }));
 		}
 		case "missSub": {
@@ -49557,14 +49559,14 @@ function bI(e, t, n) {
 	switch (n) {
 		case "out": {
 			if (t.lv <= 1) {
-				let t = k(e, 1, 5), n = e() < .5, r = {
-					sym: n ? "+" : "−",
-					k: t
-				}, i = n ? k(e, 2, 15) : k(e, t, 15);
-				return V(e, vI(r, i), "machOut", {
-					rule: yI(r),
-					x: i
-				}, `${yI(r)} : ${i} → ?`, { spread: 3 });
+				let t = {
+					sym: "+",
+					k: k(e, 1, 5)
+				}, n = k(e, 2, 15);
+				return V(e, vI(t, n), "machOut", {
+					rule: yI(t),
+					x: n
+				}, `${yI(t)} : ${n} → ?`, { spread: 3 });
 			}
 			let n = k(e, 2, 9);
 			return V(e, vI(r, n), "machOut", {
