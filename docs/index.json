@@ -27,12 +27,12 @@
     },
     {
       "id": "product-design-principles",
-      "title": "Design principles (living guide, v1 draft, owner: ux-expert)",
+      "title": "Design principles (living guide, v1.1 draft, owner: ux-expert)",
       "contentUrl": "product-design-principles.md"
     },
     {
       "id": "product-learning-principles",
-      "title": "Learning principles (living guide, v1 draft, owner: learning-scientist)",
+      "title": "Learning principles (living guide, v1.1 draft, owner: learning-scientist)",
       "contentUrl": "product-learning-principles.md"
     },
     {
@@ -42,7 +42,7 @@
     },
     {
       "id": "product-style-and-glossary",
-      "title": "Style and glossary (living guide, v1 draft, owner: language-and-content-editor)",
+      "title": "Style and glossary (living guide, v1.1 draft, owner: language-and-content-editor)",
       "contentUrl": "product-style-and-glossary.md"
     },
     {
@@ -101,5 +101,5 @@
       "contentUrl": "architecture-0009-minimal-framework-shell.md"
     }
   ],
-  "generatedAt": "2026-12-17T00:38:35.539Z"
+  "generatedAt": "2026-12-17T03:56:06.948Z"
 }
