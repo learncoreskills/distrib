@@ -28,6 +28,7 @@ Reading level per grade: `docs/autopilot/rubrics/reading-level.md`. FR glossary:
 | total | total | all together; "en tout" in a sentence |
 | difference | différence | "de combien de plus / de moins" for kids |
 | step (pattern) | pas | "de combien avance chaque nombre ?" is awkward: prefer "Chaque fois, on ajoute combien ?" (to confirm) |
+| skip count | compter par sauts | one rendering everywhere: "Compte par sauts de {k}"; never "de n en n" (the letter n is abstract at G3) (F-2026-12-18-0501) |
 | equal / equals | égal / égale | "est égal à" |
 | equation | équation | G3+ only; at G1/G2 say "calcul" or "phrase de nombres" |
 | ten thousand | dix mille | 10,000 = "10 000"; "dizaines de milliers" means tens of thousands (F-2026-12-16-0310) |
