@@ -21,6 +21,8 @@ Reading level per grade: `docs/autopilot/rubrics/reading-level.md`. FR glossary:
 | decimal | number with a point showing parts of one | G5 |
 | integer | whole number, may be negative | G6 |
 | percent | out of 100 | G6 |
+| Roman numeral | a number written with letters (I, V, X, L, C, D, M); say "letter" for each symbol, never "digit" (F-2026-12-18-9302) | G2 |
+| even / odd | even: counters make pairs with none left over; odd: one counter is left over. "pair up" = make pairs (F-2026-12-18-0802) | G2 |
 
 ## FR glossary (draft: EN term → FR term, note)
 | EN | FR | Note |
@@ -31,4 +33,8 @@ Reading level per grade: `docs/autopilot/rubrics/reading-level.md`. FR glossary:
 | skip count | compter par sauts | one rendering everywhere: "Compte par sauts de {k}"; never "de n en n" (the letter n is abstract at G3) (F-2026-12-18-0501) |
 | equal / equals | égal / égale | "est égal à" |
 | equation | équation | G3+ only; at G1/G2 say "calcul" or "phrase de nombres" |
+| Roman numeral | chiffre romain | each symbol is a "lettre" (letter), never a "chiffre"; "Laquelle doit venir en premier ?" for the order of letters (F-2026-12-18-9302) |
+| letter (of a Roman numeral) | lettre | "Quelle lettre ?" / "Laquelle ?"; "retire" (take away) and "ajoute" (add) for the small letter before / after a big one (F-2026-12-18-9302) |
+| even / odd | pair / impair | the bin labels; never "paire" for a number. "even" = pair, "odd" = impair (F-2026-12-18-0802) |
+| pair up (counters) | faire des paires | "Fais des paires de jetons" / "en paires"; "paire" (noun, two things) is different from "pair" (adjective, an even number) (F-2026-12-18-0802) |
 | ten thousand | dix mille | 10,000 = "10 000"; "dizaines de milliers" means tens of thousands (F-2026-12-16-0310) |
