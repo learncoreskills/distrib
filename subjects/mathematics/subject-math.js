@@ -62792,23 +62792,23 @@ var bV = [
 	"q.lawExpand": "Que vaut {x} une fois développé ?",
 	"q.lawMethod": "Quelle est la meilleure façon de calculer {x} ?"
 }, uH = {
-	"reason.smaller-from-larger": "You took small from big. Trade 1 ten instead.",
+	"reason.smaller-from-larger": "Don't flip the numbers. Trade 1 ten for 10 ones.",
 	"reason.forgot-carry": "You added each column alone. Did a ten move over?",
-	"hint.colSub.1": "Look again at the ones column.",
-	"hint.colSub.2": "Not enough ones on top? Trade 1 ten for 10 ones.",
-	"hint.colSub.3": "Start with the ones. If needed, trade 1 ten for 10 ones.",
-	"hint.colAdd.1": "Look again at the ones column.",
-	"hint.colAdd.2": "Ones make 10 or more? Carry the ten.",
-	"hint.colAdd.3": "Write the ones digit. If it made 10, carry 1 ten."
+	"hint.colSub.1": "Start with the ones. Check each column.",
+	"hint.colSub.2": "Too few ones? Trade 1 ten block for 10 ones.",
+	"hint.colSub.3": "Start with the ones. Trade 1 ten if needed.",
+	"hint.colAdd.1": "Start with the ones. Check each column.",
+	"hint.colAdd.2": "10 ones make 1 ten block. Carry it over.",
+	"hint.colAdd.3": "Write the ones digit. Carry 1 ten if needed."
 }, dH = {
-	"reason.smaller-from-larger": "Tu as soustrait le petit du grand. Échange 1 dizaine.",
+	"reason.smaller-from-larger": "Ne change pas l'ordre. Échange 1 dizaine contre 10 unités.",
 	"reason.forgot-carry": "Tu as additionné chaque colonne séparément. Et la retenue ?",
-	"hint.colSub.1": "Regarde encore la colonne des unités.",
+	"hint.colSub.1": "Commence par les unités. Vérifie chaque colonne.",
 	"hint.colSub.2": "Pas assez d'unités ? Échange 1 dizaine contre 10 unités.",
-	"hint.colSub.3": "Commence par les unités. Au besoin, échange 1 dizaine contre 10 unités.",
-	"hint.colAdd.1": "Regarde encore la colonne des unités.",
-	"hint.colAdd.2": "Dix unités ou plus ? Retiens la dizaine.",
-	"hint.colAdd.3": "Écris le chiffre des unités. S'il y a 10, retiens 1 dizaine."
+	"hint.colSub.3": "Commence par les unités. Échange 1 dizaine si besoin.",
+	"hint.colAdd.1": "Commence par les unités. Vérifie chaque colonne.",
+	"hint.colAdd.2": "10 unités font 1 dizaine. Retiens-la.",
+	"hint.colAdd.3": "Écris le chiffre des unités. Retiens 1 dizaine si besoin."
 }, fH = [
 	"pick",
 	"sort",
