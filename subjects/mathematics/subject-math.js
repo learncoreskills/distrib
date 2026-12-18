@@ -62812,10 +62812,11 @@ var SV = [
 	"q.lawMethod": "Quelle est la meilleure façon de calculer {x} ?"
 }, fH = {
 	"reason.smaller-from-larger": "Don't flip the numbers. Trade 1 ten for 10 ones.",
+	"reason.colZeros.smaller-from-larger": "Zero has no tens to trade. Look left.",
 	"reason.forgot-carry": "10 ones make 1 ten. Did it move over?",
 	"hint.colSub.1": "Start with the ones. Check each column.",
 	"hint.colSub.2": "Too few ones? Trade 1 ten block for 10 ones.",
-	"hint.colSub.3": "Not enough in this column? Trade 1 from the left.",
+	"hint.colSub.3": "Trade 1 from the left for 10 here.",
 	"hint.colAdd.1": "Start with the ones. Check each column.",
 	"hint.colAdd.2": "10 ones make 1 ten block. Carry it over.",
 	"hint.colAdd.3": "Write one digit in this column. Carry the rest left.",
@@ -62827,10 +62828,11 @@ var SV = [
 	"hint.colZeros.3": "Trade 1 from the left, one place at a time."
 }, pH = {
 	"reason.smaller-from-larger": "Ne change pas l'ordre. Échange 1 dizaine contre 10 unités.",
+	"reason.colZeros.smaller-from-larger": "Pas de dizaine à échanger. Regarde à gauche.",
 	"reason.forgot-carry": "10 unités font 1 dizaine. A-t-elle bougé ?",
 	"hint.colSub.1": "Commence par les unités. Vérifie chaque colonne.",
 	"hint.colSub.2": "Pas assez d'unités ? Échange 1 dizaine contre 10 unités.",
-	"hint.colSub.3": "Pas assez dans cette colonne ? Échange 1 à gauche.",
+	"hint.colSub.3": "Échange 1 à gauche contre 10 ici.",
 	"hint.colAdd.1": "Commence par les unités. Vérifie chaque colonne.",
 	"hint.colAdd.2": "10 unités font 1 dizaine. Retiens-la.",
 	"hint.colAdd.3": "Écris un seul chiffre ici. Retiens le reste à gauche.",
@@ -67653,6 +67655,10 @@ var fJ = E({
 	hint: (e, t) => {
 		let n = e.promptKey;
 		if (!(n !== "colAdd" && n !== "colSub" && n !== "colError" && n !== "colZeros" || t < 1)) return `hint.${n}.${Math.min(t, 3)}`;
+	},
+	wrongReason: (e, t) => {
+		let n = e.misconception?.[t];
+		return e.promptKey === "colZeros" && n === "smaller-from-larger" ? "reason.colZeros.smaller-from-larger" : void 0;
 	}
 }, PZ = { label: "Broken Column Hunt" }, FZ = { label: "La chasse à la colonne cassée" }, IZ = /* @__PURE__ */ t({ default: () => LZ }), LZ = J({
 	manifest: ui,
