@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station Master</title>
+<style>
+h1{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.step{font-size:1.5rem;background:var(--accent);border-color:var(--accent)}
+.train-row{font-size:2rem;height:44px;position:relative;overflow:hidden;border-bottom:6px solid var(--rail)}
+.train{position:absolute;left:0;transition:left 1.2s ease-in}
+.rm .train{transition:none}
+.stage{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center}
+.clock{width:min(300px,80vw);height:auto;background:var(--paper);border-radius:50%;border:6px solid var(--ink)}
+.board{padding:12px 16px;min-width:240px}
+.board h2{font-size:1rem;margin:0 0 8px;letter-spacing:.04em;text-transform:uppercase}
+.digits{display:flex;gap:10px;justify-content:center;align-items:center}
+.col{display:flex;flex-direction:column;align-items:center;gap:6px}
+.col span.lbl{font-size:.85rem}
+.num{font-family:ui-monospace,Consolas,monospace;font-size:3rem;font-weight:700;min-width:84px;text-align:center}
+.colon{font-size:3rem;font-weight:700}
+.shake{animation:shake .35s}
+.rm .shake{animation:none}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+<style id="world-theme" data-world="chronia" data-variant="noon">
+:root{--ink:#1d2b3a;--paper:#ffffff;--bg-top:#cfe8ff;--bg-mid:#f3f9ff;--ground:#b9d9a3;--accent:#ffd23f;--accent-ink:#1d2b3a;--hot:#d6336c;--night:#101820;--glow:#ffd23f;--soft:#bfe3ff;--rail:#6b5b4b;--veil:rgba(255,255,255,.85);--radius:14px;--line:3px;--font:system-ui,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--ink);display:flex;justify-content:center;background:linear-gradient(var(--bg-top) 0,var(--bg-mid) 55%,var(--ground) 55%,var(--ground) 100%)}
+#app{width:100%;max-width:760px;padding:12px 14px 24px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:1.5rem;margin:0}
+p{margin:0;font-size:1.15rem;line-height:1.4}
+button{font:inherit;cursor:pointer;min-height:56px;min-width:56px;border-radius:var(--radius);border:var(--line) solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 16px}
+button:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1.2rem}
+.panel{background:var(--paper);border:var(--line) solid var(--ink);border-radius:var(--radius)}
+.msg{min-height:3.2em;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.msg .ic{font-size:1.6rem}
+.center{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:30px}
+.big{font-size:4rem}
+.overlay{position:fixed;inset:0;background:var(--veil);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700}
+.dark-board{background:var(--night);color:var(--glow);border:4px solid var(--ink);border-radius:16px}
+.dark-board .lbl{color:var(--soft)}
+:root{--bg-top:#a9dcff;--bg-mid:#eaf7ff;--ground:#a8d08d;--accent:#ffb703}
+</style>
+</head>
+<body>
+<div id="app" role="main"></div>
+<script type="application/json" id="strings">{"en":{"title":"Station Master","intro":"Set the departure board to the time on the station clock, then send the train off!","start":"Start","train":"Train {n} of {total}","hourUp":"One hour later","hourDown":"One hour earlier","minUp":"Five minutes later","minDown":"Five minutes earlier","hours":"Hours","minutes":"Minutes","board":"Departure board","send":"Send the train off!","clockLabel":"Station clock","boardLabel":"The board says {time}","timeFmt":"{h}:{m}","spoken":"{h}:{m}","correct":"All aboard! The train leaves at {time}.","tryAgain":"Not quite. Look again and change the board.","reveal":"This train leaves at {time}. Let's look at how the clock shows it.","hintHour":"Look at the short hand first. Which number is it pointing at or just past?","hintMinute":"Now the long hand. Each number on the clock is 5 minutes: 1 is 5, 2 is 10, 3 is 15.","hintSwapped":"Careful: the short hand tells the hour, and the long hand tells the minutes.","next":"Next train","finish":"See my day","doneTitle":"Station closed for today!","doneText":"You sent {correct} of {total} trains off on the first try.","doneTime":"Time: {m} min {s} s","again":"Play again","paused":"Paused","stars":"{n} out of 3 stars"},"fr":{"title":"Chef de gare","intro":"Règle le panneau des départs sur l'heure de l'horloge de la gare, puis envoie le train !","start":"Commencer","train":"Train {n} sur {total}","hourUp":"Une heure plus tard","hourDown":"Une heure plus tôt","minUp":"Cinq minutes plus tard","minDown":"Cinq minutes plus tôt","hours":"Heures","minutes":"Minutes","board":"Panneau des départs","send":"Envoie le train !","clockLabel":"Horloge de la gare","boardLabel":"Le panneau indique {time}","timeFmt":"{h} h {m}","spoken":"{h} heures {m}","correct":"En voiture ! Le train part à {time}.","tryAgain":"Pas tout à fait. Regarde encore et change le panneau.","reveal":"Ce train part à {time}. Regardons comment l'horloge le montre.","hintHour":"Regarde d'abord la petite aiguille. Quel nombre montre-t-elle, ou vient-elle de dépasser ?","hintMinute":"Maintenant la grande aiguille. Chaque nombre de l'horloge vaut 5 minutes : 1 c'est 5, 2 c'est 10, 3 c'est 15.","hintSwapped":"Attention : la petite aiguille donne l'heure, et la grande aiguille donne les minutes.","next":"Train suivant","finish":"Voir ma journée","doneTitle":"La gare est fermée pour aujourd'hui !","doneText":"Tu as envoyé {correct} trains sur {total} du premier coup.","doneTime":"Temps : {m} min {s} s","again":"Rejouer","paused":"En pause","stars":"{n} étoiles sur 3"}}</script>
+<script>
+(function () {
+  "use strict";
+  var V = 1, COMPETENCY = "math.time.five-minutes-quarter-hour", TOTAL = 20, MAX_TRIES = 3;
+  var S = JSON.parse(document.getElementById("strings").textContent);
+  var app = document.getElementById("app");
+  var st = { lang: "en", seed: 1, tier: 1, rm: false, paused: false, started: false };
+  var rounds = [], idx = 0, tries = 0, hints = 0, board = { h: 1, m: 0 }, t0 = 0, sessionT0 = null, scores = [], firstTry = 0, done = false;
+
+  var pausedAcc = 0, pausedAt = 0, endT = null;
+  // Session clock in ms, not counting time the app had the game paused.
+  function clockNow() { return performance.now() - pausedAcc - (st.paused ? performance.now() - pausedAt : 0); }
+  function send(msg) { msg.v = V; parent.postMessage(msg, "*"); }
+  function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
+  function tr(k, o) { return fmt(S[st.lang][k], o || {}); }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function timeText(t) { return tr("timeFmt", { h: t.h, m: pad(t.m) }); }
+  function spokenText(t) { return tr("spoken", { h: t.h, m: pad(t.m) }); }
+
+  // Seeded generator (mulberry32): all questions are a pure function of the seed.
+  function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6d2b79f5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function minuteChoices(tier) { return tier <= 1 ? [0, 30] : tier === 2 ? [0, 15, 30, 45] : [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]; }
+  function makeRounds(seed, tier) {
+    var r = rng(seed), mins = minuteChoices(tier), seen = {}, out = [];
+    while (out.length < TOTAL) {
+      var h = 1 + Math.floor(r() * 12), m = mins[Math.floor(r() * mins.length)], key = h + ":" + m;
+      if (seen[key]) continue;
+      seen[key] = 1; out.push({ h: h, m: m });
+    }
+    return out;
+  }
+
+  function clockSvg(t) {
+    var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 200 200"); svg.setAttribute("class", "clock"); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", tr("clockLabel") + ": " + spokenText(t));
+    var PAINT = { stroke: 1, fill: 1 };
+    function el(n, a) { var e = document.createElementNS(ns, n); for (var k in a) { if (PAINT[k]) e.style[k] = a[k]; else e.setAttribute(k, a[k]); } svg.appendChild(e); return e; }
+    for (var i = 0; i < 60; i++) { var ang = i * 6 * Math.PI / 180, big = i % 5 === 0, r1 = big ? 84 : 91; el("line", { x1: 100 + Math.sin(ang) * r1, y1: 100 - Math.cos(ang) * r1, x2: 100 + Math.sin(ang) * 96, y2: 100 - Math.cos(ang) * 96, stroke: "var(--ink)", "stroke-width": big ? 3 : 1 }); }
+    for (var n = 1; n <= 12; n++) { var a = n * 30 * Math.PI / 180, tx = el("text", { x: 100 + Math.sin(a) * 70, y: 100 - Math.cos(a) * 70 + 7, "text-anchor": "middle", "font-size": 20, "font-weight": 700, fill: "var(--ink)" }); tx.textContent = n; }
+    function hand(deg, len, w, color) { var a = deg * Math.PI / 180; el("line", { x1: 100, y1: 100, x2: 100 + Math.sin(a) * len, y2: 100 - Math.cos(a) * len, stroke: color, "stroke-width": w, "stroke-linecap": "round" }); }
+    hand((t.h % 12) * 30 + t.m * 0.5, 44, 8, "var(--ink)");
+    hand(t.m * 6, 70, 4, "var(--hot)");
+    el("circle", { cx: 100, cy: 100, r: 6, fill: "var(--ink)" });
+    return svg;
+  }
+
+  function node(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function btn(id, label, glyph, cls) { var b = node("button", cls || "", glyph); b.id = id; b.type = "button"; b.setAttribute("aria-label", label); b.title = label; return b; }
+
+  function showIntro() {
+    app.textContent = "";
+    var c = node("div", "center");
+    c.appendChild(node("div", "big", "🚂")); c.appendChild(node("h1", "", tr("title"))); c.appendChild(node("p", "", tr("intro")));
+    var b = node("button", "primary", tr("start")); b.id = "start"; b.type = "button"; b.onclick = startSession; c.appendChild(b);
+    app.appendChild(c);
+  }
+
+  function startSession() {
+    rounds = makeRounds(st.seed, st.tier); idx = 0; scores = []; firstTry = 0; done = false; endT = null; sessionT0 = clockNow();
+    showRound();
+  }
+
+  function setMsg(icon, text) { var m = document.getElementById("msg"); m.textContent = ""; m.appendChild(node("span", "ic", icon)); m.appendChild(node("span", "", text)); }
+  function updateBoard() {
+    document.getElementById("hv").textContent = board.h; document.getElementById("mv").textContent = pad(board.m);
+    document.getElementById("boardVal").setAttribute("aria-label", tr("boardLabel", { time: spokenText(board) }));
+  }
+
+  function showRound() {
+    var target = rounds[idx]; tries = 0; hints = 0; board = { h: (target.h % 12) + 1, m: 0 }; t0 = clockNow();
+    app.textContent = "";
+    var bar = node("div", "top"); bar.appendChild(node("span", "", tr("train", { n: idx + 1, total: TOTAL }))); bar.appendChild(node("span", "", "🚉 " + tr("title")));
+    app.appendChild(bar);
+    var row = node("div", "train-row"); var tn = node("span", "train", "🚂"); tn.id = "train"; tn.setAttribute("aria-hidden", "true"); row.appendChild(tn); app.appendChild(row);
+    var stage = node("div", "stage"); stage.appendChild(clockSvg(target));
+    var bd = node("div", "board dark-board"); bd.id = "board"; bd.appendChild(node("h2", "", tr("board")));
+    var digits = node("div", "digits"); digits.id = "boardVal"; digits.setAttribute("role", "group");
+    var ch = node("div", "col"); ch.appendChild(node("span", "lbl", tr("hours")));
+    ch.appendChild(btn("hUp", tr("hourUp"), "▲", "step")); var hv = node("div", "num"); hv.id = "hv"; ch.appendChild(hv); ch.appendChild(btn("hDown", tr("hourDown"), "▼", "step"));
+    var cm = node("div", "col"); cm.appendChild(node("span", "lbl", tr("minutes")));
+    cm.appendChild(btn("mUp", tr("minUp"), "▲", "step")); var mv = node("div", "num"); mv.id = "mv"; cm.appendChild(mv); cm.appendChild(btn("mDown", tr("minDown"), "▼", "step"));
+    var colon = node("div", "colon", ":"); colon.setAttribute("aria-hidden", "true");
+    digits.appendChild(ch); digits.appendChild(colon); digits.appendChild(cm); bd.appendChild(digits); stage.appendChild(bd); app.appendChild(stage);
+    var msg = node("div", "msg panel"); msg.id = "msg"; msg.setAttribute("role", "status"); app.appendChild(msg);
+    var send_ = node("button", "primary", tr("send")); send_.id = "send"; send_.type = "button"; app.appendChild(send_);
+    document.getElementById("hUp").onclick = function () { board.h = board.h % 12 + 1; updateBoard(); };
+    document.getElementById("hDown").onclick = function () { board.h = board.h === 1 ? 12 : board.h - 1; updateBoard(); };
+    document.getElementById("mUp").onclick = function () { board.m = (board.m + 5) % 60; updateBoard(); };
+    document.getElementById("mDown").onclick = function () { board.m = (board.m + 55) % 60; updateBoard(); };
+    send_.onclick = submit;
+    updateBoard();
+  }
+
+  function diagnose(target) {
+    var swapped = board.h === (target.m / 5 || 12) && board.m === (target.h % 12) * 5;
+    if (swapped) return { misc: "hands-swapped", hint: "hintSwapped" };
+    if (board.m === target.m && board.h === target.h % 12 + 1) return { misc: "hour-next", hint: "hintHour" };
+    return { misc: board.h !== target.h ? "hour-wrong" : "minute-wrong", hint: board.h !== target.h ? "hintHour" : "hintMinute" };
+  }
+
+  function lock(on) { ["hUp", "hDown", "mUp", "mDown", "send"].forEach(function (id) { var e = document.getElementById(id); if (e) e.disabled = on; }); }
+
+  function submit() {
+    if (st.paused || done) return;
+    lastSubmitted = { h: board.h, m: board.m };
+    var target = rounds[idx], ok = board.h === target.h && board.m === target.m, d = null;
+    tries++;
+    if (!ok) { d = diagnose(target); if (tries < MAX_TRIES) hints++; }
+    if (ok || tries >= MAX_TRIES) { finishRound(target, ok, d); return; }
+    var bdEl = document.getElementById("board"); bdEl.classList.remove("shake"); void bdEl.offsetWidth; bdEl.classList.add("shake");
+    setMsg("🔎", tr("tryAgain") + " " + tr(d.hint));
+    lastMisc = d.misc;
+  }
+  var lastMisc;
+
+  function finishRound(target, ok, d) {
+    var s = ok ? [1, 0.6, 0.3][tries - 1] : 0; scores.push(s); if (ok && tries === 1) firstTry++;
+    var shown = { h: target.h, m: target.m };
+    lock(true);
+    if (ok) { setMsg("✅", tr("correct", { time: timeText(shown) })); var t = document.getElementById("train"); t.style.left = "calc(100% - 48px)"; }
+    else { board = shown; updateBoard(); setMsg("💡", tr("reveal", { time: timeText(shown) })); }
+    var item = { type: "item", competencyId: COMPETENCY, correct: ok, attempts: tries, hintsUsed: hints, questionId: "r" + (idx + 1) + "-" + target.h + "-" + pad(target.m), correctAnswer: timeText(shown), submittedAnswer: timeText(ok ? shown : (lastSubmitted || shown)), timeMs: Math.round(clockNow() - t0) };
+    var mc = d ? d.misc : lastMisc; if (!ok && mc) item.misconception = mc;
+    send(item);
+    var last = idx === TOTAL - 1, nb = node("button", "primary", tr(last ? "finish" : "next")); nb.id = "next"; nb.type = "button";
+    nb.onclick = function () { if (st.paused) return; if (last) showEnd(); else { idx++; lastMisc = undefined; showRound(); } };
+    app.appendChild(nb);
+    nb.focus();
+  }
+  var lastSubmitted;
+
+  // Score = mean of per-train points (1, 0.6, 0.3, 0) over the trains answered so far; time excludes pauses.
+  function snapshot(final) {
+    var n = scores.length, avg = n ? scores.reduce(function (a, b) { return a + b; }, 0) / n : 0;
+    var elapsed = sessionT0 === null ? 0 : (endT !== null ? endT : clockNow()) - sessionT0;
+    return { type: "result", score: Math.round(avg * 1000) / 1000, items: n, correct: firstTry, total: TOTAL, durationMs: Math.max(0, Math.round(elapsed)), final: final };
+  }
+
+  function showEnd() {
+    done = true; endT = clockNow();
+    var avg = scores.reduce(function (a, b) { return a + b; }, 0) / TOTAL, stars = avg >= 0.8 ? 3 : avg >= 0.5 ? 2 : 1;
+    app.textContent = "";
+    var c = node("div", "center"); c.appendChild(node("div", "big", "🏅")); c.appendChild(node("h1", "", tr("doneTitle")));
+    var sp = node("p", "", "⭐".repeat(stars) + "☆".repeat(3 - stars)); sp.setAttribute("aria-label", tr("stars", { n: stars })); c.appendChild(sp);
+    c.appendChild(node("p", "", tr("doneText", { correct: firstTry, total: TOTAL })));
+    var secs = Math.round(((endT !== null ? endT : clockNow()) - sessionT0) / 1000);
+    c.appendChild(node("p", "", tr("doneTime", { m: Math.floor(secs / 60), s: secs % 60 })));
+    var b = node("button", "primary", tr("again")); b.id = "again"; b.type = "button"; b.onclick = startSession; c.appendChild(b);
+    app.appendChild(c);
+    send(snapshot(true));
+  }
+
+  function setPaused(p) {
+    if (p === st.paused) return;
+    if (p) pausedAt = performance.now(); else pausedAcc += performance.now() - pausedAt;
+    st.paused = p; var o = document.getElementById("overlay");
+    if (p && !o) { o = node("div", "overlay", tr("paused")); o.id = "overlay"; o.setAttribute("role", "status"); document.body.appendChild(o); }
+    if (!p && o) o.remove();
+  }
+
+  window.addEventListener("message", function (e) {
+    if (e.source !== parent) return;
+    var m = e.data; if (!m || m.v !== V) return;
+    if (m.type === "init") {
+      st.lang = m.lang === "fr" ? "fr" : "en"; st.seed = m.seed | 0; st.tier = Math.min(3, Math.max(1, m.tier | 0)); st.rm = !!m.reducedMotion;
+      document.documentElement.lang = st.lang; document.title = tr("title"); document.body.className = st.rm ? "rm" : "";
+      showIntro(); send({ type: "ready" });
+    } else if (m.type === "pause") setPaused(true);
+    else if (m.type === "resume") setPaused(false);
+    else if (m.type === "getResult") send(snapshot(done));
+  });
+  window.addEventListener("error", function (ev) { send({ type: "error", message: String(ev.message || "error") }); });
+  send({ type: "hello" });
+})();
+</script>
+</body>
+</html>
