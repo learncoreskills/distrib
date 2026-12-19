@@ -1583,31 +1583,35 @@ function Ne({ picture: e }) {
 var Cee = "\n.fg--w-keypad .kp-body{width:min(92vw,330px);border-radius:22px;background:linear-gradient(180deg,var(--c1),color-mix(in srgb,var(--c1) 60%,black));padding:.8rem;box-shadow:0 8px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;gap:.6rem}\n.fg--w-keypad .kp-screen{min-height:74px;border-radius:14px;background:#1e2a24;color:#d6ffd9;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:.3rem .8rem;border:4px solid rgba(0,0,0,.35)}\n.fg--w-keypad .kp-expr{font-size:2rem;font-weight:700;overflow-wrap:anywhere;text-align:right}\n.fg--w-keypad .kp-val{font-size:2rem;font-weight:900;min-height:2.4rem;letter-spacing:.05em}\n.fg--w-keypad .kp-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}\n.fg--w-keypad .kp-keys button{min-height:50px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:1.4rem;font-weight:900;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}\n.fg--w-keypad .kp-keys button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}\n.fg--w-keypad .kp-keys button:disabled{opacity:.4}\n";
 function wee({ scene: e, outcome: t, onAnswer: n }) {
 	C("w-keypad", Cee), C("w-pictures", Ae);
-	let { announce: a, region: s } = o(), { locked: c, send: l } = se(t, n), [u, f] = h(""), { skin: p, ui: m } = e, g = (t) => {
+	let { announce: a, region: s } = o(), { locked: c, send: l } = se(t, n), [u, f] = h(""), { skin: p, ui: g } = e, _ = (t) => {
 		if (c || u.length >= e.maxLen || t === "-" && u !== "" || t === "." && (u.includes(".") || u === "" || u === "-")) return;
 		let n = u + t;
 		f(n), a(n);
-	}, _ = () => {
+	}, v = () => {
 		let e = u.slice(0, -1);
-		f(e), a(e);
-	};
+		f(e), a(e === "" ? g.cleared ?? "" : e);
+	}, y = (t) => {
+		if (t.ctrlKey || t.metaKey || t.altKey || t.defaultPrevented) return;
+		let n = t.target;
+		if (!(n instanceof HTMLElement && (n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName) || n.closest("[contenteditable]:not([contenteditable=\"false\"])") !== null))) {
+			if (/^[0-9.-]$/.test(t.key)) {
+				if (t.preventDefault(), t.key === "-" && !e.allowNeg || t.key === "." && !e.allowDot) return;
+				_(t.key);
+			} else t.key === "Backspace" ? (t.preventDefault(), !c && u !== "" && v()) : t.key === "Enter" && !(t.target instanceof HTMLButtonElement) && !c && u !== "" && u !== "-" && (t.preventDefault(), l(u));
+		}
+	}, b = m(y);
 	d(() => {
-		let t = (t) => {
-			if (!(t.ctrlKey || t.metaKey || t.altKey || t.defaultPrevented)) {
-				if (/^[0-9.-]$/.test(t.key)) {
-					if (t.preventDefault(), t.key === "-" && !e.allowNeg || t.key === "." && !e.allowDot) return;
-					g(t.key);
-				} else t.key === "Backspace" ? (t.preventDefault(), !c && u !== "" && _()) : t.key === "Enter" && !(t.target instanceof HTMLButtonElement) && !c && u !== "" && u !== "-" && (t.preventDefault(), l(u));
-			}
-		};
-		return document.addEventListener("keydown", t), () => document.removeEventListener("keydown", t);
-	});
-	let v = u.replace("-", "−");
+		b.current = y;
+	}), d(() => {
+		let e = (e) => b.current(e);
+		return document.addEventListener("keydown", e), () => document.removeEventListener("keydown", e);
+	}, []);
+	let x = u.replace("-", "−");
 	return /* @__PURE__ */ i(oe, {
 		skin: p,
-		title: m.title ?? "",
+		title: g.title ?? "",
 		outcome: t,
-		ui: m,
+		ui: g,
 		game: "w-keypad",
 		children: [
 			e.picture !== void 0 && /* @__PURE__ */ r(Ne, { picture: e.picture }),
@@ -1616,7 +1620,7 @@ function wee({ scene: e, outcome: t, onAnswer: n }) {
 				children: [/* @__PURE__ */ i("div", {
 					className: "kp-screen",
 					role: "group",
-					"aria-label": m.screen,
+					"aria-label": g.screen,
 					children: [/* @__PURE__ */ r("span", {
 						className: "kp-expr",
 						children: e.expr
@@ -1624,7 +1628,7 @@ function wee({ scene: e, outcome: t, onAnswer: n }) {
 						className: "kp-val",
 						children: [
 							e.prefix,
-							v === "" ? "…" : v,
+							x === "" ? "…" : x,
 							e.suffix !== void 0 && ` ${e.suffix}`
 						]
 					})]
@@ -1644,40 +1648,40 @@ function wee({ scene: e, outcome: t, onAnswer: n }) {
 						].map((e) => /* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c,
-							onClick: () => g(e),
+							onClick: () => _(e),
 							children: e
 						}, e)),
 						e.allowNeg ? /* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c || u !== "",
-							"aria-label": m.minus,
-							onClick: () => g("-"),
+							"aria-label": g.minus,
+							onClick: () => _("-"),
 							children: "−"
 						}) : e.allowDot ? /* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c,
-							"aria-label": m.dot,
-							onClick: () => g("."),
+							"aria-label": g.dot,
+							onClick: () => _("."),
 							children: "."
 						}) : /* @__PURE__ */ r("span", {}),
 						/* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c,
-							onClick: () => g("0"),
+							onClick: () => _("0"),
 							children: "0"
 						}),
 						/* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c || u === "",
-							"aria-label": m.erase,
-							onClick: _,
+							"aria-label": g.erase,
+							onClick: v,
 							children: "⌫"
 						}),
 						e.allowNeg && e.allowDot && /* @__PURE__ */ r("button", {
 							type: "button",
 							disabled: c,
-							"aria-label": m.dot,
-							onClick: () => g("."),
+							"aria-label": g.dot,
+							onClick: () => _("."),
 							children: "."
 						})
 					]
@@ -1688,7 +1692,7 @@ function wee({ scene: e, outcome: t, onAnswer: n }) {
 				className: "fg-go",
 				disabled: c || u === "" || u === "-",
 				onClick: () => l(u),
-				children: m.go
+				children: g.go
 			}),
 			s
 		]
@@ -1892,7 +1896,7 @@ var Pe = [
 	"#c43bd0",
 	"#e0a31a",
 	"#0f9d8a"
-], Fe = "\n.fg--w-pick .pk-sky{display:flex;flex-wrap:wrap;gap:.7rem 1rem;justify-content:center;align-items:flex-end;width:100%;min-height:110px;padding-top:.4rem}\n.fg--w-pick .pk{position:relative;min-width:84px;min-height:72px;padding:.3rem .9rem;border:0;color:#fff;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer;display:grid;place-items:center;text-shadow:0 2px 0 rgba(0,0,0,.25);background:color-mix(in srgb,var(--b,var(--c1)) 65%,black);animation:pk-float var(--dur,3s) ease-in-out infinite;animation-delay:var(--del,0s)}\n.fg--w-pick .pk:hover:not(:disabled){filter:brightness(1.1)}\n.fg--w-pick .pk:hover:not(:disabled):not(.hit),.fg--w-pick .pk:focus-visible:not(:disabled):not(.hit),.fg--w-pick .pk:active:not(:disabled):not(.hit){animation-play-state:paused}\n.fg--w-pick .pk:disabled:not(.hit){opacity:.6;animation-play-state:paused}\n.fg--w-pick .pk.hit{animation:pk-hit .35s ease forwards}\n.fg--w-pick .pk--balloon{min-height:92px;border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;box-shadow:inset -8px -10px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--balloon::after{content:\"\";position:absolute;left:50%;top:100%;width:2px;height:20px;background:rgba(0,0,0,.35)}\n.fg--w-pick .pk--sign{border-radius:12px;border:4px solid #fff;outline:4px solid var(--b,var(--c1));box-shadow:0 7px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--sign::after{content:\"\";position:absolute;left:50%;top:100%;width:8px;height:18px;margin-left:-4px;background:#7b4a2d;z-index:-1}\n.fg--w-pick .pk--bell{border-radius:50% 50% 14px 14px / 70% 70% 14px 14px;min-height:88px;box-shadow:inset -6px -8px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.18);transform-origin:50% 0}\n.fg--w-pick .pk--bell::after{content:\"\";position:absolute;left:50%;top:100%;width:14px;height:14px;margin-left:-7px;margin-top:-2px;border-radius:50%;background:var(--ink)}\n.fg--w-pick .pk--coin{border-radius:50%;width:92px;height:92px;padding:0;background:radial-gradient(circle at 35% 30%,#fff4b8,color-mix(in srgb,var(--b,#e0a31a) 45%,#fff4b8));border:5px solid rgba(0,0,0,.22);color:#4f3600;text-shadow:none;box-shadow:0 6px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--bubble{border-radius:50%;width:94px;height:94px;padding:0;background:radial-gradient(circle at 32% 28%,#fff 0 8%,color-mix(in srgb,var(--b) 35%,white) 9% 60%,color-mix(in srgb,var(--b) 50%,white) 100%);color:var(--ink);text-shadow:none;border:3px solid rgba(255,255,255,.8);box-shadow:0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--crystal{clip-path:polygon(50% 0,100% 28%,86% 100%,14% 100%,0 28%);min-width:96px;min-height:98px;padding:1rem .6rem .4rem;background:linear-gradient(160deg,color-mix(in srgb,var(--b) 65%,black),color-mix(in srgb,var(--b) 50%,black))}\n.fg--w-pick .pk--tiles{border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:none;min-width:70px;font-size:2rem}\n.fg--w-pick .pk-lead{font-size:2rem;align-self:center}\n.fg--w-pick .pk-pic{display:flex;justify-content:center;width:100%}\n@keyframes pk-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}\n@keyframes pk-hit{40%{transform:scale(1.35)}100%{transform:scale(0);opacity:0}}\n";
+], Fe = "\n.fg--w-pick .pk-sky{display:flex;flex-wrap:wrap;gap:.7rem 1rem;justify-content:center;align-items:flex-end;width:100%;min-height:110px;padding-top:.4rem}\n.fg--w-pick .pk{position:relative;min-width:84px;min-height:72px;padding:.3rem .9rem;border:0;color:#fff;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer;display:grid;place-items:center;text-shadow:0 2px 0 rgba(0,0,0,.25);background:color-mix(in srgb,var(--b,var(--c1)) 65%,black);animation:pk-float var(--dur,3s) ease-in-out infinite;animation-delay:var(--del,0s)}\n.fg--w-pick .pk:hover:not(:disabled){filter:brightness(1.1)}\n.fg--w-pick .pk:hover:not(:disabled):not(.hit),.fg--w-pick .pk:focus-visible:not(:disabled):not(.hit),.fg--w-pick .pk:active:not(:disabled):not(.hit){animation-play-state:paused}\n.fg--w-pick .pk:disabled:not(.hit){filter:grayscale(.6);animation-play-state:paused}\n.fg--w-pick .pk.hit{animation:pk-hit .35s ease forwards}\n.fg--w-pick .pk--balloon{min-height:92px;border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;box-shadow:inset -8px -10px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--balloon::after{content:\"\";position:absolute;left:50%;top:100%;width:2px;height:20px;background:rgba(0,0,0,.35)}\n.fg--w-pick .pk--sign{border-radius:12px;border:4px solid #fff;outline:4px solid var(--b,var(--c1));box-shadow:0 7px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--sign::after{content:\"\";position:absolute;left:50%;top:100%;width:8px;height:18px;margin-left:-4px;background:#7b4a2d;z-index:-1}\n.fg--w-pick .pk--bell{border-radius:50% 50% 14px 14px / 70% 70% 14px 14px;min-height:88px;box-shadow:inset -6px -8px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.18);transform-origin:50% 0}\n.fg--w-pick .pk--bell::after{content:\"\";position:absolute;left:50%;top:100%;width:14px;height:14px;margin-left:-7px;margin-top:-2px;border-radius:50%;background:var(--ink,#3a2e57)}\n.fg--w-pick .pk--coin{border-radius:50%;width:92px;height:92px;padding:0;background:radial-gradient(circle at 35% 30%,#fff4b8,color-mix(in srgb,var(--b,#e0a31a) 45%,#fff4b8));border:5px solid rgba(0,0,0,.22);color:#4f3600;text-shadow:none;box-shadow:0 6px 0 rgba(0,0,0,.2)}\n.fg--w-pick .pk--bubble{border-radius:50%;width:94px;height:94px;padding:0;background:radial-gradient(circle at 32% 28%,#fff 0 8%,color-mix(in srgb,var(--b) 35%,white) 9% 60%,color-mix(in srgb,var(--b) 50%,white) 100%);color:var(--ink,#3a2e57);text-shadow:none;border:3px solid color-mix(in srgb,var(--b) 60%,black);box-shadow:0 5px 0 rgba(0,0,0,.14)}\n.fg--w-pick .pk--crystal{clip-path:polygon(50% 0,100% 28%,86% 100%,14% 100%,0 28%);min-width:96px;min-height:98px;padding:1rem .6rem .4rem;background:linear-gradient(160deg,color-mix(in srgb,var(--b) 65%,black),color-mix(in srgb,var(--b) 50%,black))}\n.fg--w-pick .pk--tiles{border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:none;min-width:70px;font-size:2rem}\n.fg--w-pick .pk-lead{font-size:2rem;align-self:center}\n.fg--w-pick .pk-pic{display:flex;justify-content:center;width:100%}\n@keyframes pk-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}\n@keyframes pk-hit{40%{transform:scale(1.35)}100%{transform:scale(0);opacity:0}}\n";
 function Ie({ scene: e, outcome: t, onAnswer: n }) {
 	C("w-pictures", Ae), C("w-pick", Fe);
 	let { locked: a, send: o } = se(t, n), [s, c] = h(null), { picture: l, skin: u, ui: d } = e, f = e.layout === "tiles" ? "tiles" : u.style;
@@ -2030,7 +2034,7 @@ function Be({ scene: e, outcome: t, onAnswer: n }) {
 		]
 	});
 }
-var Ve = "\n.fg--w-order .od-track{display:flex;align-items:flex-end;gap:6px;width:100%;min-height:92px;padding:.4rem .4rem .8rem;border-bottom:8px solid var(--ink);overflow-x:auto}\n.fg--w-order .od-lead{font-size:2.6rem;animation:od-chug .6s ease-in-out infinite alternate}\n.fg--w-order .od-car{min-width:64px;min-height:64px;padding:0 .5rem;border:3px solid var(--ink);border-radius:12px 12px 6px 6px;background:var(--c1);color:#fff;font:inherit;font-size:1.2rem;font-weight:800;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:od-in .45s cubic-bezier(.3,1.5,.5,1)}\n.fg--w-order .od-yard{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;min-height:70px}\n.fg--w-order .od-free{min-width:64px;min-height:64px;padding:0 .5rem;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2)}\n.fg--w-order .od-free:hover:not(:disabled){transform:translateY(-6px)}\n.fg--w-order .od-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}\n.fg--w-order .od-reset{min-height:48px;padding:.3rem 1.2rem;border:3px solid var(--c1);border-radius:999px;background:#fff;color:var(--ink);font-weight:800;cursor:pointer}\n@keyframes od-in{from{transform:translateX(120px) scale(.7);opacity:0}}\n@keyframes od-chug{to{transform:translateY(-3px)}}\n";
+var Ve = "\n.fg--w-order .od-track{display:flex;align-items:flex-end;gap:6px;width:100%;min-height:92px;padding:.4rem .4rem .8rem;border-bottom:8px solid var(--ink);overflow-x:auto}\n.fg--w-order .od-lead{font-size:2.6rem;animation:od-chug .6s ease-in-out infinite alternate}\n.fg--w-order .od-car{min-width:64px;min-height:64px;padding:0 .5rem;border:3px solid var(--ink);border-radius:12px 12px 6px 6px;background:color-mix(in srgb,var(--c1) 65%,black);color:#fff;font:inherit;font-size:1.2rem;font-weight:800;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:od-in .45s cubic-bezier(.3,1.5,.5,1)}\n.fg--w-order .od-yard{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;min-height:70px}\n.fg--w-order .od-free{min-width:64px;min-height:64px;padding:0 .5rem;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2)}\n.fg--w-order .od-free:hover:not(:disabled){transform:translateY(-6px)}\n.fg--w-order .od-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}\n.fg--w-order .od-reset{min-height:48px;padding:.3rem 1.2rem;border:3px solid var(--c1);border-radius:999px;background:#fff;color:var(--ink);font-weight:800;cursor:pointer}\n@keyframes od-in{from{transform:translateX(120px) scale(.7);opacity:0}}\n@keyframes od-chug{to{transform:translateY(-3px)}}\n";
 function He({ scene: e, outcome: t, onAnswer: n }) {
 	C("w-order", Ve);
 	let { announce: a, region: s } = o(), { locked: c, send: l } = se(t, n), [u, d] = h([]), { items: f, skin: p, ui: g } = e, _ = new Map(f.map((e) => [e.id, e])), v = f.filter((e) => !u.includes(e.id)), y = m(null), b = m(null), x = Le((e) => e === "go" ? b.current : Re(y.current, e));
@@ -2099,7 +2103,7 @@ function He({ scene: e, outcome: t, onAnswer: n }) {
 		]
 	});
 }
-var Ue = "\n.fg--w-catch .ca-sea{display:flex;flex-wrap:wrap;gap:.7rem 1rem;justify-content:center;width:100%}\n.fg--w-catch .ca-item{min-width:72px;min-height:60px;padding:.2rem .8rem;border:3px solid var(--c1);border-radius:16px;background:#fff;color:var(--ink);font:inherit;font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.16);animation:ca-bob var(--dur,2.6s) ease-in-out infinite;animation-delay:var(--del,0s)}\n.fg--w-catch .ca-item[aria-pressed=\"true\"]{background:var(--c1);color:#fff;animation:none;transform:scale(1.08)}\n.fg--w-catch .ca-count{font-weight:800}\n@keyframes ca-bob{50%{transform:translateY(-8px)}}\n";
+var Ue = "\n.fg--w-catch .ca-sea{display:flex;flex-wrap:wrap;gap:.7rem 1rem;justify-content:center;width:100%}\n.fg--w-catch .ca-item{min-width:72px;min-height:60px;padding:.2rem .8rem;border:3px solid var(--c1);border-radius:16px;background:#fff;color:var(--ink);font:inherit;font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.16);animation:ca-bob var(--dur,2.6s) ease-in-out infinite;animation-delay:var(--del,0s)}\n.fg--w-catch .ca-item[aria-pressed=\"true\"]{background:color-mix(in srgb,var(--c1) 65%,black);color:#fff;animation:none;transform:scale(1.08)}\n.fg--w-catch .ca-count{font-weight:800}\n@keyframes ca-bob{50%{transform:translateY(-8px)}}\n";
 function We({ scene: e, outcome: t, onAnswer: n }) {
 	C("w-catch", Ue);
 	let { announce: a, region: s } = o(), { locked: c, send: l } = se(t, n), [u, d] = h([]), { items: f, skin: p, ui: m } = e, g = (e) => {
@@ -63761,6 +63765,7 @@ var AV = [
 	"ui.minus": "Minus sign",
 	"ui.dot": "Decimal point",
 	"ui.erase": "Erase",
+	"ui.cleared": "Cleared",
 	"ui.tray": "Your tray",
 	"ui.shelf": "Pieces to pick",
 	"ui.add": "Add",
@@ -63972,6 +63977,7 @@ var AV = [
 	"ui.minus": "Signe moins",
 	"ui.dot": "Virgule décimale",
 	"ui.erase": "Effacer",
+	"ui.cleared": "Effacé",
 	"ui.tray": "Ton plateau",
 	"ui.shelf": "Pièces à choisir",
 	"ui.add": "Ajouter",
