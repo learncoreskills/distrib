@@ -23,6 +23,7 @@ Reading level per grade: `docs/autopilot/rubrics/reading-level.md`. FR glossary:
 | percent | out of 100 | G6 |
 | Roman numeral | a number written with letters (I, V, X, L, C, D, M); say "letter" for each symbol, never "digit" (F-2026-12-18-9302) | G2 |
 | even / odd | even: counters make pairs with none left over; odd: one counter is left over. "pair up" = make pairs (F-2026-12-18-0802) | G2 |
+| friendly pair | two numbers that multiply or add to an easy number (2 + 8 = 10; 2 × 5 = 10, 4 × 5 = 20, 2 × 50 = 100). In G3 times games: spot the pair first, then multiply by the last number (F-2026-12-18-9502) | G1 (add to 10), G3 (multiply) |
 
 ## FR glossary (draft: EN term → FR term, note)
 | EN | FR | Note |
@@ -37,4 +38,5 @@ Reading level per grade: `docs/autopilot/rubrics/reading-level.md`. FR glossary:
 | letter (of a Roman numeral) | lettre | "Quelle lettre ?" / "Laquelle ?"; "retire" (take away) and "ajoute" (add) for the small letter before / after a big one (F-2026-12-18-9302) |
 | even / odd | pair / impair | the bin labels; never "paire" for a number. "even" = pair, "odd" = impair (F-2026-12-18-0802) |
 | pair up (counters) | faire des paires | "Fais des paires de jetons" / "en paires"; "paire" (noun, two things) is different from "pair" (adjective, an even number) (F-2026-12-18-0802) |
+| friendly pair | paire amie | kept: it is already the term in `src/syllabus/fr/GLOSSARY.md` and the G1 syllabus ("paires amies"); here "paire" is the noun (two numbers), never the adjective "pair" (even), so it does not clash with pair / impair; "nombres amis" is only a plain-words fallback (F-2026-12-18-9502) |
 | ten thousand | dix mille | 10,000 = "10 000"; "dizaines de milliers" means tens of thousands (F-2026-12-16-0310) |
