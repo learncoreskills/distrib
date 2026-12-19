@@ -56045,7 +56045,18 @@ function Dz(e, t, n, r, i, a, o) {
 		2,
 		3,
 		4
-	].map((e) => f + e * u), m = i ? O(e, 1, 3) : 4, h = p.map((e, t) => t === m ? "?" : lP(e)), g = p[m], _ = {
+	].map((e) => f + e * u), m = i ? O(e, 1, 3) : 4;
+	if (s === 1 && !o && !a && e() < .5) {
+		let t = O(e, 1, Math.max(1, Math.floor(c / 10))), n = (l ? t * 10 - 1 : t * 10) - u * m;
+		p = [
+			0,
+			1,
+			2,
+			3,
+			4
+		].map((e) => n + e * u);
+	}
+	let h = p.map((e, t) => t === m ? "?" : lP(e)), g = p[m], _ = {
 		kind: "text",
 		text: i ? h.join(", ") : h.slice(0, 5).join(", ")
 	}, v = { s };
@@ -56060,8 +56071,8 @@ function Dz(e, t, n, r, i, a, o) {
 		g - 1,
 		g + 10,
 		g - 10
-	], 4, s + 1, y).filter((e) => e !== S), C = P(e, g, (S !== g && y(S) ? [S, ...ee] : ee).slice(0, 3), i ? "nextMissing" : l ? "nextDown" : "nextUp", v, _, (e) => lP(Number(e)));
-	return S !== g && y(S) ? I(C, [[lP(S), x]]) : C;
+	], 4, s + 1, y).filter((e) => e !== S), C = P(e, g, (S !== g && y(S) ? [S, ...ee] : ee).slice(0, 3), i ? "nextMissing" : l ? "nextDown" : "nextUp", v, _, (e) => lP(Number(e))), te = S !== g && y(S) ? [[lP(S), x]] : [];
+	return s === 1 && !l && g >= 10 && g % 10 == 0 && te.push([String(g - 10), "rollover-tens-kept"], [String(g + 9), "rollover-ones-kept"]), s === 1 && l && g >= 9 && g % 10 == 9 && te.push([String(g - 9), "rollover-by-ten"]), te.length > 0 ? I(C, te) : C;
 }
 function Oz(e, t, n) {
 	let r = D(e, n), i = Math.min(yz(t), 120), a = O(e, r < 0 ? -r : 0, Math.max(r < 0 ? -r : 0, i - (r > 0 ? r : 0))), o = a + r;
@@ -57527,7 +57538,7 @@ function AB(e, t, n, r) {
 			[`1 × ${n} = ?`, n],
 			[`${n} ÷ 1 = ?`, n],
 			[`0 ÷ ${n} = ?`, 0]
-		]), a = i === 0 ? [[n, "zero-as-identity"]] : r.includes("÷") ? [] : [[n + 1, "added-instead"], [0, "one-as-zero"]];
+		]), a = i === 0 ? [[n, "zero-as-identity"]] : r.includes("÷") ? [[1, "one-as-quotient"]] : [[n + 1, "added-instead"], [0, "one-as-zero"]];
 		return I(F(e, i, "tableZeroOne", {}, r, {
 			maxLen: 3,
 			spread: 3
@@ -57594,13 +57605,17 @@ function MB(e, t, n, r, i) {
 			30,
 			200
 		]), r = O(e, 2, k(t.tier, 9, 25, 99));
-		return F(e, r * n, "multTens", {}, `${r} × ${n} = ?`, {
+		return I(F(e, r * n, "multTens", {}, `${r} × ${n} = ?`, {
 			maxLen: 6,
 			spread: n
-		});
+		}), [[r * n / 10, "dropped-zero"], [r * n * 10, "extra-zero"]]);
 	}
 	if (n === "calc") {
 		let t = dB(e, a), n = o === 1 ? O(e, 2, 9) : dB(e, o), r = o >= 2 && n % 10 != 0 ? [[n % 10 * t, "missing-tens-partial"]] : [];
+		if (o === 1 && a === 2) {
+			let [e, i] = [Math.floor(t / 10), t % 10], [a, o] = [Math.floor(i * n / 10), i * n % 10];
+			r.push([e * n * 10 + o, "forgot-carry"], [(e + a) * n * 10 + o, "carry-added-before-multiplying"]);
+		}
 		return I(F(e, t * n, "multCalc", {}, `${t} × ${n} = ?`, {
 			maxLen: 8,
 			spread: Math.max(10, n)
@@ -57929,20 +57944,46 @@ function LB(e, t, n) {
 		}), i);
 	}
 	if (n === "distrib") {
-		let t = O(e, 2, r), n = O(e, 2, r), i = O(e, 2, r);
-		return F(e, t * (n + i), "lawDistrib", {}, `${t} × (${n} + ${i}) = ?`, {
+		let [t, n, i] = [
+			0,
+			0,
+			0
+		], a = () => {
+			let e = [
+				t * n,
+				t * i,
+				t * n + i,
+				t + n + i,
+				t * (n + i)
+			];
+			return new Set(e).size === e.length;
+		};
+		for (let o = 0; o < 200 && !a(); o++) [t, n, i] = [
+			O(e, 2, r),
+			O(e, 2, r),
+			O(e, 2, r)
+		];
+		a() || ([t, n, i] = [
+			4,
+			2,
+			3
+		]);
+		let o = e() < .5 ? t * n : t * i, s = [
+			[t * n + i, "bracket-ignored"],
+			[t + n + i, "added-instead"],
+			[o, "one-product-only"]
+		];
+		return I(F(e, t * (n + i), "lawDistrib", {}, `${t} × (${n} + ${i}) = ?`, {
 			maxLen: 4,
 			spread: 6
-		});
+		}), s);
 	}
 	if (n === "three") {
 		let [n, r] = D(e, [
 			[2, 5],
 			[4, 5],
-			[2, 50],
-			[5, 20],
-			[4, 25]
-		].slice(0, k(t.tier, 2, 3, 5))), i = O(e, 3, 9), a = T(e, [
+			[2, 50]
+		].slice(0, k(t.tier, 2, 3, 3))), i = O(e, 3, 9), a = T(e, [
 			n,
 			i,
 			r
@@ -62934,7 +62975,8 @@ var AV = [
 	"hint.table.3": "Start from a fact you know. Add one more group.",
 	"reason.subtracted-instead": "Dividing means sharing equally. Use a times fact.",
 	"reason.zero-as-identity": "Zero means nothing is there. Picture empty groups.",
-	"reason.one-as-zero": "Times one keeps the whole number. Picture it.",
+	"reason.one-as-zero": "Zero means none, but one keeps the number.",
+	"reason.one-as-quotient": "Dividing by one is sharing with one friend. Picture it.",
 	"hint.tableGap.1": "Picture equal groups. How many groups do you need?",
 	"hint.tableGap.2": "Skip count by the given number. Count the jumps.",
 	"hint.tableGap.3": "Use a fact you know. Check it by multiplying.",
@@ -62943,7 +62985,10 @@ var AV = [
 	"hint.tableDivide.3": "Find the times fact that lands on the big number.",
 	"hint.tableZeroOne.1": "Picture the groups. How many groups? How many in each?",
 	"hint.tableZeroOne.2": "Try a small number first. Draw its groups.",
-	"hint.tableZeroOne.3": "Does zero mean none? Does one mean a single group?"
+	"hint.tableZeroOne.3": "Does zero mean none? Does one mean a single group?",
+	"hint.tableZeroOneShare.1": "Picture sharing. How many things? How many friends share them?",
+	"hint.tableZeroOneShare.2": "Try a small number first. Draw the friends.",
+	"hint.tableZeroOneShare.3": "Multiply back to check. Does it match what was shared?"
 }, wH = {
 	"reason.added-instead": "Fois veut dire groupes égaux. Compte par sauts.",
 	"reason.one-group-off": "Recompte les groupes. Un groupe change la réponse.",
@@ -62952,16 +62997,20 @@ var AV = [
 	"hint.table.3": "Pars d'un fait connu. Ajoute un groupe.",
 	"reason.subtracted-instead": "Diviser, c'est partager. Utilise une table.",
 	"reason.zero-as-identity": "Zéro veut dire rien. Imagine des groupes vides.",
-	"reason.one-as-zero": "Fois un garde tout le nombre. Imagine-le.",
+	"reason.one-as-zero": "Zéro veut dire rien, mais un garde le nombre.",
+	"reason.one-as-quotient": "Diviser par un, c'est partager avec un seul ami. Imagine-le.",
 	"hint.tableGap.1": "Imagine des groupes égaux. Combien de groupes faut-il ?",
-	"hint.tableGap.2": "Compte par sauts du nombre donné.",
+	"hint.tableGap.2": "Compte par sauts.",
 	"hint.tableGap.3": "Pars d'un fait connu. Vérifie en multipliant.",
 	"hint.tableDivide.1": "Pense au partage égal. Combien de groupes ?",
 	"hint.tableDivide.2": "Compte par sauts de la taille du groupe. Compte les sauts.",
 	"hint.tableDivide.3": "Trouve la table de multiplication qui donne le grand nombre.",
 	"hint.tableZeroOne.1": "Imagine les groupes. Combien de groupes ? Combien dans chacun ?",
 	"hint.tableZeroOne.2": "Essaie d'abord un petit nombre. Dessine ses groupes.",
-	"hint.tableZeroOne.3": "Zéro, est-ce rien ? Un, est-ce un seul groupe ?"
+	"hint.tableZeroOne.3": "Zéro, est-ce rien ? Un, est-ce un seul groupe ?",
+	"hint.tableZeroOneShare.1": "Imagine un partage. Combien de choses ? Combien d'amis les partagent ?",
+	"hint.tableZeroOneShare.2": "Essaie d'abord un petit nombre. Dessine les amis.",
+	"hint.tableZeroOneShare.3": "Multiplie pour vérifier. Retrouves-tu ce qui était partagé ?"
 }, TH = {
 	"reason.remainder-as-answer": "That is what is left. Now count the full groups.",
 	"reason.rounded-up": "Count only full groups. The rest is leftover.",
@@ -62975,6 +63024,7 @@ var AV = [
 	"reason.dropped-zero": "A zero holds a place. Keep it in the answer.",
 	"hint.divExact.1": "Divide one digit at a time. Start from the left.",
 	"hint.divExact.2": "Give every place a digit. Zero is a digit too.",
+	"hint.divExact.2.noZero": "Check each place. Bring down the next digit.",
 	"hint.divExact.3": "Multiply to check. Does it land on the big number?"
 }, EH = {
 	"reason.order-ignored": "Dividing is sharing. Swapped numbers make a different share.",
@@ -62982,9 +63032,12 @@ var AV = [
 	"hint.swapSame.1": "Work out each side on its own. Say both answers.",
 	"hint.swapSame.2": "Try small numbers first. Work it out both ways.",
 	"hint.swapSame.3": "Compare your two answers. Do they match?",
+	"hint.swapSameDivide.1": "Picture sharing. Which number is shared into groups?",
+	"hint.swapSameDivide.2": "Try small numbers first. Share them out both ways.",
+	"hint.swapSameDivide.3": "Compare what one group gets each way.",
 	"hint.swapCheck.1": "Find the two parts. Which number is the whole?",
 	"hint.swapCheck.2": "Join the two parts. Count on from the bigger one.",
-	"hint.swapCheck.3": "Does your result match the number you started with?"
+	"hint.swapCheck.3": "Look back at the subtraction. Does your sum fit?"
 }, DH = {
 	"reason.remainder-as-answer": "C'est le reste. Compte les groupes complets.",
 	"reason.rounded-up": "Compte les groupes complets. Le reste est à part.",
@@ -62998,38 +63051,64 @@ var AV = [
 	"reason.dropped-zero": "Un zéro tient une place. Garde-le dans la réponse.",
 	"hint.divExact.1": "Divise un chiffre à la fois. Commence à gauche.",
 	"hint.divExact.2": "Donne un chiffre à chaque rang. Un zéro compte aussi.",
+	"hint.divExact.2.noZero": "Vérifie chaque rang. Abaisse le chiffre suivant.",
 	"hint.divExact.3": "Multiplie pour vérifier. Tombes-tu sur le grand nombre ?"
 }, OH = {
 	"reason.order-ignored": "Diviser, c'est partager. Les nombres échangés donnent un autre partage.",
 	"reason.check-subtracted": "Vérifier, c'est additionner les parties.",
 	"hint.swapSame.1": "Calcule chaque côté à part. Dis les deux réponses.",
-	"hint.swapSame.2": "Essaie avec de petits nombres. Calcule dans les deux sens.",
+	"hint.swapSame.2": "Essaie avec de petits nombres.",
 	"hint.swapSame.3": "Compare tes deux réponses. Sont-elles pareilles ?",
+	"hint.swapSameDivide.1": "Imagine un partage. Quel nombre est partagé en groupes ?",
+	"hint.swapSameDivide.2": "Essaie avec de petits nombres. Partage dans les deux sens.",
+	"hint.swapSameDivide.3": "Compare ce que reçoit un groupe dans chaque cas.",
 	"hint.swapCheck.1": "Trouve les deux parties. Quel nombre est le tout ?",
 	"hint.swapCheck.2": "Réunis les deux parties. Compte à partir de la plus grande.",
-	"hint.swapCheck.3": "Ton résultat est-il le nombre de départ ?"
+	"hint.swapCheck.3": "Relis la soustraction. Ta somme s'accorde-t-elle ?"
 }, kH = {
 	"reason.no-place-shift": "Each part keeps its place value.",
 	"reason.one-product-only": "Split into parts first. One part for each digit.",
 	"reason.parts-swapped": "Match each part to its own digit.",
-	"reason.missing-tens-partial": "Two digits make two parts. Add the tens part too.",
+	"reason.missing-tens-partial": "The tens product is missing. Add it too.",
 	"hint.multPartials.1": "Split the number into place-value parts.",
+	"hint.multPartials.1.second": "Split the second number into place-value parts.",
 	"hint.multPartials.2": "Multiply each part on its own.",
 	"hint.multPartials.3": "Check each part's size, then add them.",
 	"hint.multCalc.1": "Break the second number into tens and ones.",
 	"hint.multCalc.2": "Make two products, one for each digit.",
-	"hint.multCalc.3": "Add both products. The tens one is worth more."
+	"hint.multCalc.3": "Add both products. The tens one is worth more.",
+	"reason.dropped-zero": "Each ten is worth ten. The answer needs more places.",
+	"reason.extra-zero": "Check the places. The tens are counted once, not twice.",
+	"hint.multTens.1": "Say the second number as a count of tens or hundreds.",
+	"hint.multTens.2": "Multiply the first number by that count.",
+	"hint.multTens.3": "That many tens or hundreds. Say what they are worth.",
+	"reason.forgot-carry": "The tens made by the ones are carried. Add them in.",
+	"reason.carry-added-before-multiplying": "Multiply the tens digit first. Add the carried tens after.",
+	"hint.multWritten.1": "Start with the ones digit. Multiply it.",
+	"hint.multWritten.2": "Write the ones digit. Ten ones make one ten, so carry any tens.",
+	"hint.multWritten.3": "Multiply the next digit. Then add what was carried."
 }, AH = {
-	"reason.no-place-shift": "Chaque partie garde sa valeur.",
+	"reason.no-place-shift": "Chaque partie garde sa valeur de rang.",
 	"reason.one-product-only": "Découpe d'abord en parties. Une par chiffre.",
 	"reason.parts-swapped": "Associe chaque partie à son chiffre.",
-	"reason.missing-tens-partial": "Deux chiffres, deux parties. Ajoute aussi celle des dizaines.",
-	"hint.multPartials.1": "Décompose le nombre par valeur de position.",
+	"reason.missing-tens-partial": "Il manque le produit des dizaines. Ajoute-le aussi.",
+	"hint.multPartials.1": "Décompose le nombre selon la valeur des chiffres.",
+	"hint.multPartials.1.second": "Décompose le deuxième nombre selon la valeur des chiffres.",
 	"hint.multPartials.2": "Multiplie chaque partie à part.",
 	"hint.multPartials.3": "Vérifie chaque partie, puis additionne.",
 	"hint.multCalc.1": "Sépare le deuxième nombre en dizaines et unités.",
 	"hint.multCalc.2": "Fais deux produits, un par chiffre.",
-	"hint.multCalc.3": "Additionne les deux produits. Celui des dizaines vaut plus."
+	"hint.multCalc.3": "Additionne les deux produits. Celui des dizaines vaut plus.",
+	"reason.dropped-zero": "Chaque dizaine vaut dix. La réponse a besoin de plus de rangs.",
+	"reason.extra-zero": "Vérifie les rangs. Les dizaines sont comptées une fois, pas deux.",
+	"hint.multTens.1": "Dis le deuxième nombre en dizaines ou en centaines.",
+	"hint.multTens.2": "Multiplie le premier nombre par ce nombre.",
+	"hint.multTens.3": "Ce sont autant de dizaines ou de centaines. Dis ce qu'elles valent.",
+	"reason.forgot-carry": "Les dizaines faites par les unités sont retenues. Ajoute-les.",
+	"reason.carry-added-before-multiplying": "Multiplie d'abord le chiffre des dizaines. Ajoute la retenue après.",
+	"hint.multWritten.1": "Commence par le chiffre des unités. Multiplie-le.",
+	"hint.multWritten.2": "Écris le chiffre des unités. Dix unités font une dizaine : retiens les dizaines.",
+	"hint.multWritten.3": "Multiplie le chiffre suivant. Puis ajoute ce qui est retenu."
 }, jH = {
 	"reason.partial-product-slip": "The × is already there. The blank is only one part.",
 	"reason.whole-kept": "Split the number. Only its ones part goes here.",
@@ -63037,12 +63116,19 @@ var AV = [
 	"reason.pair-only": "The sign says times. Use all three numbers.",
 	"reason.added-instead": "The sign says times. Multiply the friendly pair first.",
 	"reason.dropped-zero": "Times ten moves every digit one place left.",
+	"reason.lawThree.dropped-zero-hundred": "Times a hundred moves every digit two places left.",
 	"hint.lawSplit.1": "Picture rows of dots. Cover one part.",
 	"hint.lawSplit.2": "Split rows of dots: a tens block, a ones block.",
 	"hint.lawSplit.3": "The same number multiplies both parts. Which part is left?",
 	"hint.lawThree.1": "Which friendly pair makes ten, twenty or a hundred?",
 	"hint.lawThree.2": "One block for the pair. Copies for the third number.",
-	"hint.lawThree.3": "Friendly pair first. Then multiply by the last number."
+	"hint.lawThree.3": "Friendly pair first. Then multiply by the last number.",
+	"reason.lawDistrib.bracket-ignored": "The × reaches both numbers in the brackets.",
+	"reason.lawDistrib.one-product-only": "Each number inside gets its own ×. Then add.",
+	"reason.lawDistrib.added-instead": "The sign says times. Multiply the number outside.",
+	"hint.lawDistrib.1": "Picture rows of dots split in two groups.",
+	"hint.lawDistrib.2": "Draw a box cut into two blocks. Find each block.",
+	"hint.lawDistrib.3": "Multiply the outside number by each inside number. Then add."
 }, MH = {
 	"reason.partial-product-slip": "Le × est déjà là. Le nombre manquant n'est qu'une partie.",
 	"reason.whole-kept": "Décompose le nombre. Seules ses unités vont ici.",
@@ -63050,12 +63136,19 @@ var AV = [
 	"reason.pair-only": "Le signe dit fois. Utilise les trois nombres.",
 	"reason.added-instead": "Le signe dit fois. Multiplie d'abord la paire amie.",
 	"reason.dropped-zero": "Fois dix décale chaque chiffre d'un rang à gauche.",
+	"reason.lawThree.dropped-zero-hundred": "Fois cent décale chaque chiffre de deux rangs à gauche.",
 	"hint.lawSplit.1": "Imagine des rangées de points. Cache une partie.",
 	"hint.lawSplit.2": "Sépare les rangées en dizaines et unités.",
 	"hint.lawSplit.3": "Le même nombre multiplie les deux parties. Laquelle reste ?",
 	"hint.lawThree.1": "Quelle paire amie fait dix, vingt ou cent ?",
 	"hint.lawThree.2": "Un bloc pour la paire. Des copies pour le troisième nombre.",
-	"hint.lawThree.3": "D'abord la paire amie. Puis multiplie par le dernier nombre."
+	"hint.lawThree.3": "D'abord la paire amie. Puis multiplie par le dernier nombre.",
+	"reason.lawDistrib.bracket-ignored": "Le × touche les deux nombres entre parenthèses.",
+	"reason.lawDistrib.one-product-only": "Chaque nombre dedans a son propre ×. Puis additionne.",
+	"reason.lawDistrib.added-instead": "Le signe dit fois. Multiplie le nombre à l'extérieur.",
+	"hint.lawDistrib.1": "Imagine des rangées de points en deux groupes.",
+	"hint.lawDistrib.2": "Dessine une boîte coupée en deux blocs. Trouve chaque bloc.",
+	"hint.lawDistrib.3": "Multiplie le nombre à l'extérieur par chaque nombre dedans. Puis additionne."
 }, NH = {
 	"reason.add-first": "Times and divide come before plus and minus.",
 	"reason.brackets-ignored": "Do what is inside the brackets first.",
@@ -66632,6 +66725,7 @@ var fK = { label: "Fraction Area Grid" }, pK = { label: "Area model fraction gri
 		if (t < 1) return;
 		let r = Math.min(t, 3);
 		if (n === "tableType" || n === "tablePick") return `hint.table.${r}`;
+		if (n === "tableZeroOne" && JSON.stringify(e.payload ?? "").includes("÷")) return `hint.tableZeroOneShare.${r}`;
 		if (n === "tableGap" || n === "tableDivide" || n === "tableZeroOne") return `hint.${n}.${r}`;
 	}
 }, yK = {
@@ -66641,7 +66735,9 @@ var fK = { label: "Fraction Area Grid" }, pK = { label: "Area model fraction gri
 	},
 	hint: (e, t) => {
 		let n = e.promptKey;
-		if (!(n !== "divQuot" && n !== "divRem" && n !== "divExact" || t < 1)) return `hint.${n}.${Math.min(t, 3)}`;
+		if (n !== "divQuot" && n !== "divRem" && n !== "divExact" || t < 1) return;
+		let r = Math.min(t, 3), i = e.correctId;
+		return n === "divExact" && r === 2 && typeof i == "string" && !i.includes("0") ? "hint.divExact.2.noZero" : `hint.${n}.${r}`;
 	}
 }, bK = {
 	strings: {
@@ -66650,7 +66746,9 @@ var fK = { label: "Fraction Area Grid" }, pK = { label: "Area model fraction gri
 	},
 	hint: (e, t) => {
 		let n = e.promptKey;
-		if (!(n !== "multPartials" && n !== "multCalc" || t < 1)) return `hint.${n}.${Math.min(t, 3)}`;
+		if (n !== "multPartials" && n !== "multCalc" && n !== "multTens" || t < 1) return;
+		let r = Math.min(t, 3), i = /(\d+) × (\d+)$/.exec(String(e.vars?.x ?? "")), a = e.payload?.expr, o = typeof a == "string" ? /× (\d+)/.exec(a) : null;
+		return n === "multCalc" && o !== null && Number(o[1]) < 10 ? `hint.multWritten.${r}` : n === "multPartials" && r === 1 && i !== null && Number(i[2]) >= 10 ? "hint.multPartials.1.second" : `hint.${n}.${r}`;
 	}
 }, xK = {
 	strings: {
@@ -66659,7 +66757,9 @@ var fK = { label: "Fraction Area Grid" }, pK = { label: "Area model fraction gri
 	},
 	hint: (e, t) => {
 		let n = e.promptKey;
-		if (!(n !== "swapSame" && n !== "swapCheck" || t < 1)) return `hint.${n}.${Math.min(t, 3)}`;
+		if (n !== "swapSame" && n !== "swapCheck" || t < 1) return;
+		let r = String(e.vars?.x ?? "");
+		return `hint.${n === "swapSame" && r.includes("÷") ? "swapSameDivide" : n}.${Math.min(t, 3)}`;
 	}
 }, SK = {
 	strings: {
@@ -66668,7 +66768,11 @@ var fK = { label: "Fraction Area Grid" }, pK = { label: "Area model fraction gri
 	},
 	hint: (e, t) => {
 		let n = e.promptKey;
-		if (!(n !== "lawSplit" && n !== "lawThree" || t < 1)) return `hint.${n}.${Math.min(t, 3)}`;
+		if (!(n !== "lawSplit" && n !== "lawThree" && n !== "lawDistrib" || t < 1)) return `hint.${n}.${Math.min(t, 3)}`;
+	},
+	wrongReason: (e, t) => {
+		let n = e.promptKey, r = e.misconception?.[t];
+		if (r !== void 0) return n === "lawThree" && r === "dropped-zero" && Number(t) * 100 === Number(e.correctId) ? "reason.lawThree.dropped-zero-hundred" : n === "lawDistrib" ? `reason.lawDistrib.${r}` : void 0;
 	}
 }, CK = /* @__PURE__ */ new Set([
 	"orderEval",
@@ -67686,12 +67790,18 @@ var KJ = E({
 }, pX = {
 	"reason.counted-by-ones": "Nice counting! Now hop the whole step in one go.",
 	"reason.counted-by-tens": "You counted by tens. Hop the whole hundred instead.",
+	"reason.rollover-tens-kept": "Ones back to zero? Tens go up one.",
+	"reason.rollover-ones-kept": "When tens go up, ones start again at zero.",
+	"reason.rollover-by-ten": "That is ten less. Which number is just one less?",
 	"hint.nextSkip.1": "Look at two neighbours. How far apart are they?",
 	"hint.nextSkip.2": "Every hop is the same size. Use that hop again.",
 	"hint.nextSkip.3": "Start at the number before the blank. Make one hop."
 }, mX = {
 	"reason.counted-by-ones": "Bien compté ! Fais maintenant un grand saut d'un coup.",
 	"reason.counted-by-tens": "Tu as compté par 10. Saute de 100 d'un coup.",
+	"reason.rollover-tens-kept": "Unités à zéro ? Les dizaines montent.",
+	"reason.rollover-ones-kept": "Si les dizaines montent, les unités repartent à zéro.",
+	"reason.rollover-by-ten": "C'est dix de moins. Quel nombre est juste un de moins ?",
 	"hint.nextSkip.1": "Regarde deux voisins. Chaque fois, ça change de combien ?",
 	"hint.nextSkip.2": "Chaque saut a la même taille. Reprends-le.",
 	"hint.nextSkip.3": "Pars du nombre avant le vide. Fais un seul saut."
@@ -70499,7 +70609,8 @@ var KJ = E({
 		family: "table",
 		kind: "gap",
 		tables: [4]
-	}
+	},
+	...vK
 }), joe = { label: "Double-Half Machine" }, Moe = { label: "La machine double-moitié" }, Noe = /* @__PURE__ */ t({ default: () => Poe }), Poe = J({
 	manifest: As,
 	label: {
@@ -72629,7 +72740,8 @@ var KJ = E({
 		kind: "partials",
 		da: 2,
 		db: 1
-	}
+	},
+	...bK
 }), Aye = { label: "Robot Route" }, jye = { label: "Le trajet du robot" }, Mye = /* @__PURE__ */ t({ default: () => Nye }), Nye = J({
 	manifest: Uu,
 	label: {
@@ -89094,7 +89206,8 @@ var lqe = (e) => Number(e.slice(e.lastIndexOf("-") + 1)), uqe = E({
 		world: "op",
 		family: "law",
 		kind: "distrib"
-	}
+	},
+	...SK
 }), Eat = { label: "Split and Multiply" }, Dat = { label: "Décomposer et multiplier" }, Oat = /* @__PURE__ */ t({ default: () => kat }), kat = J({
 	manifest: VS,
 	label: {
@@ -91582,7 +91695,8 @@ var lqe = (e) => Number(e.slice(e.lastIndexOf("-") + 1)), uqe = E({
 			8,
 			9
 		]
-	}
+	},
+	...vK
 }), Cyt = { label: "Division with Remainders" }, wyt = { label: "Division avec reste" }, Tyt = /* @__PURE__ */ t({ default: () => Eyt }), Eyt = J({
 	manifest: pE,
 	label: {
@@ -91781,7 +91895,8 @@ var lqe = (e) => Number(e.slice(e.lastIndexOf("-") + 1)), uqe = E({
 		world: "op",
 		family: "mult",
 		kind: "tens"
-	}
+	},
+	...bK
 }), Lbt = { label: "Written Multiplication" }, Rbt = { label: "Multiplication posée" }, zbt = /* @__PURE__ */ t({ default: () => Bbt }), Bbt = J({
 	manifest: AE,
 	label: {
@@ -91795,7 +91910,8 @@ var lqe = (e) => Number(e.slice(e.lastIndexOf("-") + 1)), uqe = E({
 		kind: "calc",
 		da: 2,
 		db: 1
-	}
+	},
+	...bK
 }), Vbt = { label: "Number Lines to 10,000" }, Hbt = { label: "Droites numériques jusqu'à 10 000" }, Ubt = /* @__PURE__ */ t({ default: () => Wbt }), Wbt = J({
 	manifest: jE,
 	label: {
@@ -96252,7 +96368,8 @@ var lqe = (e) => Number(e.slice(e.lastIndexOf("-") + 1)), uqe = E({
 		world: "op",
 		family: "table",
 		kind: "zeroOne"
-	}
+	},
+	...vK
 }), Xqt = { label: "Zero Bridge Subtract" }, Zqt = { label: "Zero bridge subtract" }, Qqt = /* @__PURE__ */ t({ default: () => $qt }), $qt = J({
 	manifest: bN,
 	label: {
@@ -96326,7 +96443,8 @@ var lqe = (e) => Number(e.slice(e.lastIndexOf("-") + 1)), uqe = E({
 		world: "op",
 		family: "column",
 		kind: "zeros"
-	}
+	},
+	...EK
 }), bJt = { label: "Zeros Sidestep" }, xJt = { label: "Zeros sidestep" }, SJt = /* @__PURE__ */ t({ default: () => CJt }), CJt = J({
 	manifest: EN,
 	label: {
